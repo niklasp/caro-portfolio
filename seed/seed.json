@@ -128,7 +128,7 @@
 				},
 				{
 					"slug": "video",
-					"label": "Video (Vimeo-Player-Adresse)",
+					"label": "Video (Link von Vimeo oder YouTube)",
 					"type": "url"
 				},
 				{

@@ -147,6 +147,15 @@ function alsTeile(stuecke: Span[] | undefined, defs: MarkDef[]): TextTeil[] {
     }
     teile.push(teil)
   }
+  // Zeilenumbrüche am Anfang und Ende eines Absatzes zeigt die Seite sonst als Leerzeilen
+  // (white-space: pre-line) — etwa „Umschalt+Enter" vor der ersten Zeile im Editor.
+  while (teile.length && !teile[0].text.replace(/^\s+/, '')) teile.shift()
+  while (teile.length && !teile[teile.length - 1].text.replace(/\s+$/, '')) teile.pop()
+  if (teile.length) {
+    teile[0] = { ...teile[0], text: teile[0].text.replace(/^\s+/, '') }
+    const l = teile.length - 1
+    teile[l] = { ...teile[l], text: teile[l].text.replace(/\s+$/, '') }
+  }
   return teile
 }
 
@@ -251,6 +260,7 @@ export async function ladeDaten(angemeldet: boolean): Promise<Daten> {
         .map((z) => z.trim())
         .filter(Boolean),
       ...(links.length ? { links } : {}),
+      // wie eingegeben; welche Vimeo- und YouTube-Links gehen, entscheidet src/data/video.ts
       ...(text(d.video) ? { video: text(d.video) } : {}),
       ...(text(d.video_datei) ? { videoDatei: text(d.video_datei) } : {}),
       bilder,

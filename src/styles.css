@@ -192,7 +192,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   text-align: center;
   cursor: pointer;
 }
-.about-text > :first-child { margin-top: 0; }
+.about-text > :first-child {
+  margin-top: 0;
+  /* oben bündig mit dem Porträt: die erste Zeile beginnt an der Oberkante ihrer Großbuchstaben
+     statt mit dem halben Zeilenabstand darüber (Browser ohne text-box behalten die paar Pixel) */
+  text-box: trim-start cap alphabetic;
+}
 /* Lebenslauf: Tabellen aus dem Editor als Zeilen mit fester Jahresspalte */
 .about-ll { margin-top: 64px; scroll-margin-top: 84px; } /* /lebenslauf springt hierher: unter die Kopfzeile */
 .ll-tabelle { margin-bottom: 12px; }
@@ -646,6 +651,17 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 .db-beschreibung .db-credits div { margin-bottom: 2px; }
 .db-beschreibung .db-links { margin-top: 12px; }
 .db-beschreibung .db-links a { border-bottom: 1px solid rgba(255, 255, 255, 0.6); margin-right: 14px; }
+/* Der Film als erste Kachel im Bildraster der Projektansicht (FilmKachel in Drehbuehne.tsx):
+   Lage und Größe kommen aus dem Raster; beim Scrollen rückt er per translate mit, wie die Fotos. */
+.db-filmkachel {
+  position: fixed;
+  z-index: 20;
+  background: #000;
+  animation: ov-ein 0.6s var(--film-ein, 0.8s) backwards; /* nicht `both`: sonst hielte sie die Deckkraft auch bei .gross fest */
+  transition: opacity 0.3s;
+}
+.db-filmkachel iframe { display: block; width: 100%; height: 100%; border: 0; }
+.db.gross .db-filmkachel { opacity: 0; pointer-events: none; }
 /* Schmal (Telefon, Hochformat — dieselbe Grenze wie istSchmal in Drehbuehne.tsx): auf der
    Bühne keine Beschreibung; in der Detailansicht steht sie unter dem Bildraster und scrollt. */
 @media (max-width: 899px), (max-aspect-ratio: 11/10) {
@@ -815,6 +831,7 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 .db-auftakt.weg .db-auftakt-name { transform: scale(1.05); }
 .db-auftakt-unter { font-size: 12px; color: var(--db-matt); }
 
+
 /* Farben aus dem Stellwerk (dat.gui): Text und Hintergrund der Drehbühne */
 .db {
   --db-text: #fff;
@@ -856,18 +873,26 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
   overflow: hidden;
   z-index: 4;
   pointer-events: none;
-  opacity: 0.92;
+  opacity: 0; /* erst sichtbar, wenn der Film wirklich spielt (.laeuft, FilmHintergrund in Drehbuehne.tsx) */
+  transition: opacity 1.2s ease;
   mask-image: linear-gradient(to bottom, black 72%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent);
 }
+.db-video-zone.laeuft { opacity: 0.92; }
 .db-video-zone iframe {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: max(100vw, calc(60vh * 16 / 9));
-  aspect-ratio: 16 / 9;
+  /* füllt die Zone wie ein Bühnenprospekt, im Format des Films (--film-ar, Drehbuehne.tsx) */
+  width: max(100vw, calc(60vh * var(--film-ar, 16 / 9)));
+  aspect-ratio: var(--film-ar, 16 / 9);
   border: 0;
+}
+/* Hochformat (Shorts, Handyfilme): ganz zeigen statt auf einen schmalen Streifen beschneiden */
+.db-video-zone.hochkant iframe {
+  width: auto;
+  height: 100%;
 }
 
 /* ---------- Schnürboden: hängende Beschreibung ---------- */

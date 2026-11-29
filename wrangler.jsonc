@@ -25,6 +25,13 @@
 	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
 	// "worker_loaders": [{ "binding": "LOADER" }],
+	// Her own domain. Cloudflare creates the DNS records and the certificate itself.
+	// workers.dev stays on: passkeys registered there keep working.
+	"routes": [
+		{ "pattern": "carolinpflueger.de", "custom_domain": true },
+		{ "pattern": "www.carolinpflueger.de", "custom_domain": true },
+	],
+	"workers_dev": true,
 	// General maintenance cron trigger
 	"triggers": {
 		"crons": ["* * * * *"],
