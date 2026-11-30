@@ -186,19 +186,27 @@ function alsText(bloecke: PortableTextBlock[] | undefined): Absatz[] {
   return absaetze
 }
 
-// Die PDF, die schon vor dem CMS da war — sie gilt, solange im Admin keine hochgeladen ist.
-const PDF_FEST = '/lebenslauf-carolin-pflueger.pdf'
-const pdfAdresse = (datei: { url?: string } | null | undefined) =>
-  (datei && (datei.url || bildAdresse(datei as MediaValue))) || PDF_FEST
+// Vita und Work selection: ein fett oder kursiv gesetzter Projekttitel verlinkt von selbst auf das
+// Projekt auf der Bühne. Verglichen wird ohne Groß- und Kleinschreibung und Satzzeichen
+// („Bitte! Auto! Komm!." findet „Bitte! Auto! Komm!"). Ein im Editor gesetzter Link bleibt.
+const schluessel = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '')
+function verlinke(absaetze: Absatz[], projekte: Projekt[]): Absatz[] {
+  const nachTitel = new Map(projekte.map((p) => [schluessel(p.titel), p.slug]))
+  const teil = (t: TextTeil): TextTeil => {
+    if (t.link || !(t.fett || t.kursiv)) return t
+    const slug = nachTitel.get(schluessel(t.text))
+    return slug ? { ...t, link: `/drehbuehne/${encodeURIComponent(slug)}` } : t
+  }
+  return absaetze.map((a) => ({ ...a, teile: a.teile.map(teil), zeilen: a.zeilen?.map((z) => z.map((zelle) => zelle.map(teil))) }))
+}
 
 // Übergang: Bis der Lebenslauf live ins Feld `lebenslauf` von About umgezogen ist
 // (~/code/caro-sicherung/lebenslauf-umziehen.mjs), kommt er aus der alten Sammlung „Lebenslauf".
 // Gibt es die Sammlung nicht mehr, bleibt es beim leeren Feld.
-async function alterLebenslauf(): Promise<{ daten: AlterLebenslauf; pdf?: { url?: string } } | null> {
+async function alterLebenslauf(): Promise<AlterLebenslauf | null> {
   try {
     const { entry } = await getEmDashEntry('lebenslauf' as never, 'lebenslauf')
-    const daten = (entry as { data?: AlterLebenslauf & { pdf?: { url?: string } } } | null)?.data
-    return daten ? { daten, pdf: daten.pdf } : null
+    return (entry as { data?: AlterLebenslauf } | null)?.data ?? null
   } catch {
     return null
   }
@@ -206,12 +214,14 @@ async function alterLebenslauf(): Promise<{ daten: AlterLebenslauf; pdf?: { url?
 
 // istAdmin: das Stellwerk gibt es nur für Admins, und nur wenn es im Eintrag „Bühne" eingeschaltet ist.
 export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<Daten> {
-  const [projekte, begriffe, einstellungen, buehne, about] = await Promise.all([
+  const [projekte, begriffe, einstellungen, buehne, about, kontaktSeite, impressum] = await Promise.all([
     getEmDashCollection('projekte', { limit: 500 }),
     getTaxonomyTerms('category'),
     getSiteSettings(),
     getEmDashEntry('buehne', 'drehbuehne'),
     getEmDashEntry('seiten', 'about'),
+    getEmDashEntry('seiten', 'kontakt'),
+    getEmDashEntry('seiten', 'impressum'),
   ])
 
   const alleKategorien: KategorieEintrag[] = begriffe.map((b) => ({ id: b.slug, name: b.label }))
@@ -272,17 +282,15 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
   // Nur Kategorien mit Projekten bekommen eine Seite der Bühne.
   const kategorien = alleKategorien.filter((k) => liste.some((p) => p.kategorie === k.id))
 
-  // About: Porträt und Kurzvorstellung, darunter der Lebenslauf (beides Rich Text im selben Eintrag).
+  // About: Porträt und Kurzvorstellung, darunter Vita (Feld `lebenslauf`) und Work selection (`werke`).
   const aboutDaten = about.entry?.data
   let lebenslauf = alsText(aboutDaten?.lebenslauf)
-  let pdf = pdfAdresse(aboutDaten?.lebenslauf_pdf)
   if (lebenslauf.length === 0) {
     const alt = await alterLebenslauf()
-    if (alt) {
-      lebenslauf = alsText(lebenslaufAlsText(alt.daten, liste.map((p) => ({ titel: p.titel, slug: p.slug }))) as PortableTextBlock[])
-      if (!aboutDaten?.lebenslauf_pdf) pdf = pdfAdresse(alt.pdf)
-    }
+    if (alt) lebenslauf = alsText(lebenslaufAlsText(alt, liste.map((p) => ({ titel: p.titel, slug: p.slug }))) as PortableTextBlock[])
   }
+  const kontaktDaten = kontaktSeite.entry?.data
+  const impressumDaten = impressum.entry?.data
 
   return {
     kategorien,
@@ -299,10 +307,22 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
       titel: aboutDaten?.title?.trim() || 'About',
       bild: alsBild(aboutDaten?.bild),
       absaetze: alsText(aboutDaten?.content),
-      lebenslauf,
-      pdf,
-      impressum: alsText(aboutDaten?.impressum),
+      lebenslauf: verlinke(lebenslauf, liste),
+      werke: verlinke(alsText(aboutDaten?.werke), liste),
       ...marke(about.entry),
+    },
+    // Ohne eigenes Foto zeigt Kontakt das Porträt von About.
+    kontaktSeite: {
+      titel: kontaktDaten?.title?.trim() || 'Kontakt',
+      bild: alsBild(kontaktDaten?.bild) ?? alsBild(aboutDaten?.bild),
+      absaetze: alsText(kontaktDaten?.content),
+      ...marke(kontaktSeite.entry),
+    },
+    // Übergang: bis es den Eintrag „impressum" gibt, gilt das alte Feld `impressum` von About.
+    impressum: {
+      titel: impressumDaten?.title?.trim() || 'Impressum',
+      absaetze: impressumDaten ? alsText(impressumDaten.content) : alsText((aboutDaten as { impressum?: PortableTextBlock[] } | undefined)?.impressum),
+      ...marke(impressum.entry),
     },
   }
 }

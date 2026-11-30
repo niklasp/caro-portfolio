@@ -153,22 +153,20 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   top: 50%; left: 50%;
 }
 
-/* ---------- About: Porträt und Kurzvorstellung, darunter der Lebenslauf ---------- */
+/* ---------- Textseiten: About (Porträt und Kurzvorstellung, Vita, Work selection), Kontakt, Impressum ---------- */
 
 .about-seite {
   padding: 110px 24px 80px;
   max-width: 908px; /* 860 px Satzbreite */
+  margin: 0 auto; /* Carolins Wunsch: mittig statt am linken Rand */
 }
-.about-seite h2 {
+/* Abschnittsköpfe ohne Linie (Carolins Wunsch) */
+.about-seite h1, .about-seite h2 {
   font-size: 13px;
   font-weight: 400;
-  border-bottom: var(--hairline);
-  padding-bottom: 6px;
-  margin: 48px 0 28px;
+  margin: 48px 0 24px;
 }
-.about-seite h2:first-child { margin-top: 0; }
-.about-seite h2.ll-kopf { display: flex; justify-content: space-between; align-items: baseline; }
-.about-seite h2.ll-kopf a:hover { border-bottom: var(--hairline); }
+.about-seite h1:first-child, .about-seite h2:first-child { margin-top: 0; }
 .about-seite h3 { font-size: 13px; font-style: italic; font-weight: 400; margin: 26px 0 8px; }
 .about-seite p, .about-seite blockquote, .about-seite ul, .about-seite ol { margin-bottom: 12px; white-space: pre-line; }
 .about-seite strong { font-weight: 700; }
@@ -203,9 +201,21 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .ll-tabelle { margin-bottom: 12px; }
 .ll-zeile { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; margin-bottom: 8px; white-space: pre-line; }
 .ll-zeile .jahr { color: var(--tinte); }
+/* Vita: Text außerhalb der Tabelle steht in der Textspalte, rechts der Jahre */
+.about-vita > p { padding-left: 96px; }
+/* Work selection: das Jahr als Überschrift, darunter eine Zeile je Arbeit */
+.about-werke h3 { font-style: normal; margin: 28px 0 6px; }
+.about-werke h3:first-of-type { margin-top: 0; }
+.about-werke p { margin-bottom: 4px; }
+/* Kontakt: neben dem Foto E-Mail und Instagram */
+.kontakt-seite .about-intro.mit-bild { align-items: center; }
+.kontakt-wege { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.kontakt-wege .kontakt-mail { font-size: 18px; }
+.kontakt-wege .about-text:empty { display: none; }
 @media (max-width: 800px) {
   .about-intro.mit-bild { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .about-portraet { max-width: 320px; }
+  .about-vita > p { padding-left: 0; }
 }
 /* Links auf ein Projekt: sein Hauptbild folgt der Maus */
 a.ll-projekt { cursor: pointer; }

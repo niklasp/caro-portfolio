@@ -1,5 +1,8 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { ABOUT, KONTAKT, type Projekt } from '../data/projects'
+import { KONTAKT, type Projekt } from '../data/projects'
+
+// Seiten mit Pfeil „zurück“ in der Navigation (dorthin, woher man kam)
+const TEXTSEITEN = ['/about', '/kontakt', '/impressum']
 
 // Kopfzeile: links nur der Name (Carolins Wunsch — der Untertitel doppelte die Kategorien), Navigation rechts.
 export function Kopf({ hell = false }: { hell?: boolean }) {
@@ -12,7 +15,7 @@ export function Kopf({ hell = false }: { hell?: boolean }) {
         {KONTAKT.name}
       </Link>
       <nav>
-        {pathname === '/about' && (
+        {TEXTSEITEN.includes(pathname) && (
           <button onClick={zurueck} aria-label="Zurück" style={{ fontSize: 15, lineHeight: 1 }}>
             ←
           </button>
@@ -20,11 +23,13 @@ export function Kopf({ hell = false }: { hell?: boolean }) {
         <NavLink to="/about" className={({ isActive }) => (isActive ? 'aktiv' : '')}>
           About
         </NavLink>
-        <a href={KONTAKT.instagram} target="_blank" rel="noreferrer">
-          insta <span aria-hidden="true">↗</span>
-        </a>
-        {/* Impressum und Datenschutz stehen ganz unten auf About; das Gesetz will sie von jeder Seite aus erreichbar. */}
-        {ABOUT.impressum.length > 0 && <Link to="/about#impressum">Impressum</Link>}
+        <NavLink to="/kontakt" className={({ isActive }) => (isActive ? 'aktiv' : '')}>
+          Kontakt
+        </NavLink>
+        {/* Impressum und Datenschutz: das Gesetz will sie von jeder Seite aus erreichbar. */}
+        <NavLink to="/impressum" className={({ isActive }) => (isActive ? 'aktiv' : '')}>
+          Impressum
+        </NavLink>
       </nav>
     </header>
   )

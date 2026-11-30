@@ -5,7 +5,7 @@ import { basisAdresse } from '../cms/adresse'
 // Sitemap der Website. EmDashs eigene (/sitemap.xml aus dem Paket) listet nur Sammlungen mit
 // SEO-Feldern und kennt weder die Startseite noch die Bühnenadressen; diese Datei ersetzt sie
 // (EmDash lässt die eigene weg, sobald es hier eine gibt). robots.txt verweist schon darauf.
-// Gelistet ist, was Besucher sehen: Startseite, About und jedes Projekt auf der Bühne, mit
+// Gelistet ist, was Besucher sehen: Startseite, About, Kontakt, Impressum und jedes Projekt auf der Bühne, mit
 // seinen Fotos für die Bildersuche.
 export const prerender = false
 
@@ -28,6 +28,8 @@ export const GET: APIRoute = async ({ url }) => {
   const seiten = [
     eintrag('/', ['/og-carolin-pflueger.jpg']),
     eintrag('/about', daten.about.bild ? [daten.about.bild.src] : []),
+    eintrag('/kontakt'),
+    eintrag('/impressum'),
     ...daten.projekte.map((p) => eintrag(`/drehbuehne/${encodeURIComponent(p.slug)}`, p.bilder.map((b) => b.src))),
   ]
 

@@ -1,0 +1,23 @@
+---
+import Seite from "../layouts/Seite.astro";
+import TextOhneSkript from "../components/TextOhneSkript.astro";
+import { ladeDaten } from "../cms/daten";
+import { vorschauVon } from "../cms/vorschau";
+
+const daten = await ladeDaten(Boolean(Astro.locals.user), (Astro.locals.user?.role ?? 0) >= 50);
+const { kontaktSeite: seite, kontakt } = daten;
+---
+
+<Seite
+	daten={daten}
+	titel={`${seite.titel} — ${kontakt.name}`}
+	beschreibung={`Kontakt zu ${kontakt.name}, Bühnen- und Kostümbildnerin in Berlin: ${kontakt.email}`}
+	vorschau={seite.bild && vorschauVon(seite.bild, kontakt.name)}
+	eintragRef={seite.ref}
+>
+	<h1>{seite.titel}</h1>
+	<p><a href={`mailto:${kontakt.email}`}>{kontakt.email}</a></p>
+	{kontakt.instagram && <p><a href={kontakt.instagram} rel="me">Instagram</a></p>}
+	<TextOhneSkript absaetze={seite.absaetze} />
+	<p><a href="/">{kontakt.name} — alle Arbeiten</a> · <a href="/impressum">Impressum</a></p>
+</Seite>

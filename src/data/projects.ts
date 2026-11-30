@@ -76,16 +76,19 @@ export interface Absatz {
   zeilen?: TextTeil[][][]
 }
 
-// Die Seite About (Seiten → about): Porträt und Kurzvorstellung, darunter der Lebenslauf.
-export interface AboutSeite {
+// Eine Seite aus „Seiten" (Kontakt, Impressum): Titel, Foto, Text.
+export interface TextSeite {
   titel: string
   bild?: Bild
   absaetze: Absatz[]
-  lebenslauf: Absatz[]
-  pdf: string
-  // Impressum und Datenschutz, ganz unten auf About (#impressum)
-  impressum: Absatz[]
+  // Marke des Eintrags für den Bearbeitungsmodus (sonst leer)
   ref?: string
+}
+
+// Die Seite About (Seiten → about): Porträt und Kurzvorstellung, darunter Vita und Work selection.
+export interface AboutSeite extends TextSeite {
+  lebenslauf: Absatz[]
+  werke: Absatz[]
 }
 
 // Alles, was die Seite aus dem CMS braucht. Der Server (src/cms/daten.ts) baut
@@ -96,6 +99,8 @@ export interface Daten {
   kontakt: Kontakt
   buehne: Partial<DrehConfig>
   about: AboutSeite
+  kontaktSeite: TextSeite
+  impressum: TextSeite
   // Im Admin angemeldet: nur dann erscheint das Stellwerk auf der Bühne.
   angemeldet: boolean
   // Stellwerk-Panel zeigen: nur Admins, und nur wenn im Eintrag „Bühne" eingeschaltet
@@ -113,6 +118,8 @@ export const PROJEKTE: Projekt[] = DATEN.projekte
 export const KONTAKT: Kontakt = DATEN.kontakt
 export const BUEHNE: Partial<DrehConfig> = DATEN.buehne
 export const ABOUT: AboutSeite = DATEN.about
+export const KONTAKT_SEITE: TextSeite = DATEN.kontaktSeite
+export const IMPRESSUM: TextSeite = DATEN.impressum
 export const ANGEMELDET: boolean = DATEN.angemeldet
 export const STELLWERK: boolean = DATEN.stellwerk
 
