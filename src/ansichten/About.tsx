@@ -236,6 +236,16 @@ export default function About() {
             {REF && ABOUT.lebenslauf.length === 0 && <p {...imAdmin(REF, 'lebenslauf')}>Noch kein Lebenslauf. Hier klicken und im Admin schreiben.</p>}
           </section>
         )}
+
+        {(ABOUT.impressum.length > 0 || REF) && (
+          <section className="about-ll about-impressum" id="impressum">
+            <h2 className="ll-kopf">
+              <span>Impressum</span>
+            </h2>
+            <Fliesstext absaetze={ABOUT.impressum} feldName="impressum" />
+            {REF && ABOUT.impressum.length === 0 && <p {...imAdmin(REF, 'impressum')}>Noch kein Impressum. Hier klicken und im Admin schreiben.</p>}
+          </section>
+        )}
       </div>
       {vorschau.element}
     </Vorschau.Provider>

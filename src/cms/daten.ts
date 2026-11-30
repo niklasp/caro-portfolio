@@ -204,7 +204,8 @@ async function alterLebenslauf(): Promise<{ daten: AlterLebenslauf; pdf?: { url?
   }
 }
 
-export async function ladeDaten(angemeldet: boolean): Promise<Daten> {
+// istAdmin: das Stellwerk gibt es nur für Admins, und nur wenn es im Eintrag „Bühne" eingeschaltet ist.
+export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<Daten> {
   const [projekte, begriffe, einstellungen, buehne, about] = await Promise.all([
     getEmDashCollection('projekte', { limit: 500 }),
     getTaxonomyTerms('category'),
@@ -293,12 +294,14 @@ export async function ladeDaten(angemeldet: boolean): Promise<Daten> {
     },
     buehne: alsBuehne(buehne.entry?.data),
     angemeldet,
+    stellwerk: istAdmin && Boolean(buehne.entry?.data.stellwerk),
     about: {
       titel: aboutDaten?.title?.trim() || 'About',
       bild: alsBild(aboutDaten?.bild),
       absaetze: alsText(aboutDaten?.content),
       lebenslauf,
       pdf,
+      impressum: alsText(aboutDaten?.impressum),
       ...marke(about.entry),
     },
   }

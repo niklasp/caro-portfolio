@@ -63,14 +63,14 @@ The stage builds its project lists when its module loads, before React renders. 
 | ---------------- | ----------------------- | ---------------------------------------------------------- |
 | Stage            | `/`, `/drehbuehne`      | The Drehbühne, first project of the first category in front |
 | Stage on project | `/drehbuehne/<slug>`    | The Drehbühne turned to that project; 404 for unknown slugs |
-| About            | `/about`                | The Seiten entry `about`: portrait and intro side by side, the Lebenslauf below |
+| About            | `/about`                | The Seiten entry `about`: portrait and intro side by side, the Lebenslauf below, the Impressum at the end (`#impressum`) |
 | (old Lebenslauf) | `/lebenslauf`           | 301 to `/about#lebenslauf`                                 |
 
 ## Schema
 
 - `projekte` collection: `title`, `rolle`, `jahr` (display text such as "seit 2021"), `ort`, `farbe` (Blau, Orange, Magenta, Pink), `position` (order on the stage: small number in front, empty = very front), `beschreibung`, `credits` (one line per credit), `bilder` (repeater of media-library images), `links` (repeater of label + URL), `video` (a Vimeo or YouTube link in any shared form; `src/data/video.ts` turns it into a muted, autoplaying, looping embed above the stage that fades in only once the player reports it is playing, shown only while `video_datei` is empty; in the project view the film is the first tile of the photo grid, a player with controls laid exactly over that grid cell (`rasterFormate`, `FilmKachel`)), `video_datei` (path or URL of an mp4 projected on the stage screen). The slug is the permalink (`lost-2025`).
 - Taxonomy `category`, labelled "Kategorien": each term is one side of the stage, in the order of the term list. A project sits on the side of its first category; without a category it goes to the last one. Categories without projects get no side.
-- `seiten` collection, entry `about`: `title`, `bild` (the portrait, left of the intro), `content` (the intro, Portable Text), `lebenslauf` (Portable Text), `lebenslauf_pdf` (file; while empty, `public/lebenslauf-carolin-pflueger.pdf` is offered). Rendered are headings (H1/H2 as a section with a rule, H3–H6 small italic), paragraphs, quotes, lists and tables, with bold, italic, underline, strike-through and links (`alsText` in `src/cms/daten.ts`, `src/ansichten/About.tsx`). Images and embeds inside the text are not shown. A table row is drawn like the old Lebenslauf: the first cell in a fixed 84 px year column, the rest beside it; stored column widths are ignored. In the editor, Tab in the last cell adds a row. A link to `/drehbuehne/<slug>` opens without reload and shows the project's main photo at the mouse.
+- `seiten` collection, entry `about`: `title`, `bild` (the portrait, left of the intro), `content` (the intro, Portable Text), `lebenslauf` (Portable Text), `lebenslauf_pdf` (file; while empty, `public/lebenslauf-carolin-pflueger.pdf` is offered), `impressum` (Portable Text: Impressum and Datenschutzerklärung, shown at the bottom of About under the heading "Impressum" at `#impressum`; the nav link "Impressum" in `src/ui/Chrome.tsx` leads there from every page; the "Bald hier" placeholder does not show it). The seed carries a draft text for it; `~/code/caro-sicherung/impressum-einspielen.mjs` writes that draft into a running site. Rendered are headings (H1/H2 as a section with a rule, H3–H6 small italic), paragraphs, quotes, lists and tables, with bold, italic, underline, strike-through and links (`alsText` in `src/cms/daten.ts`, `src/ansichten/About.tsx`). Images and embeds inside the text are not shown. A table row is drawn like the old Lebenslauf: the first cell in a fixed 84 px year column, the rest beside it; stored column widths are ignored. In the editor, Tab in the last cell adds a row. A link to `/drehbuehne/<slug>` opens without reload and shows the project's main photo at the mouse.
 - The Lebenslauf used to be its own collection `lebenslauf` with one repeater per section. `src/cms/lebenslaufText.ts` turns those rows into the Portable Text above (one table per section, work titles bold italic, linked to their project). The site, the seed and `~/code/caro-sicherung/lebenslauf-umziehen.mjs` all use it. While the `lebenslauf` field is empty, `ladeDaten()` falls back to the old collection if it still exists. Live still has it until the move script runs there.
 - `buehne` collection: one entry with the slug `drehbuehne` holding the stage settings (background, screen, light, blocks, LED ticker, motion). Field slugs are the snake_case form of the keys in `DrehConfig`; select options are the labels from `src/ideas/drehWerte.ts`. This collection has no drafts: saving applies at once. Two things are not plain values: the images (`leinwand_bild`, `grund_bild`) and `leinwand_kategorien`, a repeater of category name + image that gives each category its own stage picture.
 - Site settings: `title` is the name in the header, `tagline` the line under the name in the opening animation.
@@ -101,11 +101,23 @@ The island renders only in the browser. So each page also carries its content as
 
 `src/pages/sitemap.xml.ts` lists `/`, `/about` and every project on the stage, with its photos for image search. EmDash's own sitemap would only list collections with SEO fields and does not know the stage URLs; it steps aside when the project has its own `sitemap.xml`. `robots.txt` stays EmDash's.
 
-While the site is in staging (Settings → Allgemein → "Website-Status"), EmDash puts `noindex` on every page.
+While the site is in staging (Settings → Allgemein → "Website-Status"), EmDash puts `noindex` on every page, and `Seite.astro` shows visitors who are not signed in only a "Bald hier" page (name, tagline, email, Instagram, on the stage background colour) instead of the site: no inline data, no visitor counting. Signed-in users see the full site. "Live schalten" in the admin opens it to everyone without a deploy. The sitemap still lists the URLs.
 
 ## Admin
 
 `admin.hiddenNavItems` in `astro.config.mjs` hides the built-in sections this site does not use (calendar, comments, menus, redirects, widgets, sections, bylines, import). The pages stay reachable by URL. A one-page guide for Carolin is in `docs/kurzanleitung-admin.pdf` (source: the `.html` next to it, printed to PDF with Chrome).
+
+## Visitor numbers
+
+Cloudflare Web Analytics counts visits without cookies. `src/layouts/Seite.astro` adds its script only on carolinpflueger.de and only for visitors who are not signed in, so Carolin's own visits and the workers.dev address are not counted. The script carries the site's public token. Cloudflare would also inject the same script into every HTML page of the zone by itself (admin and signed-in visits included); the zone's Web Analytics rule and the site's `auto_install: false` do not stop that. So `src/aussen.ts` (EmDash `middleware.outer` in `astro.config.mjs`) adds `no-transform` to the `Cache-Control` of every HTML response, which keeps Cloudflare from changing the page.
+
+The native plugin `src/plugins/besucher.ts` (registered under `plugins` in `astro.config.mjs`) puts the card "Besucher" on the admin dashboard. It shows visits and page views for 7 and 30 days with the week before, a bar chart per day, the most viewed pages (projects under their title) and countries. It reads the numbers from Cloudflare's GraphQL API (`rumPageloadEventsAdaptiveGroups`, site tag in the file) with the Worker secret `CF_ANALYTICS_TOKEN`, an API token with only Account Analytics: Read. It keeps the numbers for 10 minutes. Without the secret (for example locally) the card says it is not set up. The Datenschutzerklärung must mention Cloudflare Web Analytics.
+
+## Email and sign-in
+
+The admin sends sign-in links and invites through Cloudflare Email Sending: the `cloudflareEmail()` plugin in `astro.config.mjs`, the `send_email` binding `EMAIL` in `wrangler.jsonc`, sender `noreply@carolinpflueger.de`. The domain is onboarded for Email Sending (records on `cf-bounce.carolinpflueger.de`; Carolin's mailbox stays at Strato, root MX unchanged). On the Workers free plan Cloudflare delivers only to addresses verified in the Cloudflare account (`wrangler email routing addresses list`); an unverified address gets no mail. Each admin needs a verified address.
+
+Passkeys and sessions belong to one address. Passkeys made on the workers.dev address do not work on carolinpflueger.de: sign in there with an email link once, then add a passkey under Settings → Security.
 
 ## Edit mode on the site
 
@@ -118,11 +130,11 @@ Signed-in editors see EmDash's toolbar on the site. Its "Bearbeitungsmodus" swit
 
 ## Stage settings and the Stellwerk
 
-The Stellwerk panel on the stage is for trying things out; its changes stay in that browser (localStorage). The published state for all visitors is the `buehne` entry. Local try-outs are discarded as soon as the `buehne` entry changes.
+The Stellwerk panel on the stage is for trying things out; its changes stay in that browser (localStorage). It is off by default: it shows only to admins (role 50) and only while the `buehne` field `stellwerk` ("Stellwerk auf der Bühne zeigen") is ticked (`ladeDaten(angemeldet, istAdmin)` → `STELLWERK`). Without it, stored try-outs are ignored and everyone sees the published state. The published state for all visitors is the `buehne` entry. Local try-outs are discarded as soon as the `buehne` entry changes.
 
 The stage picture is chosen in this order: an upload tried out in the Stellwerk, the category's own picture (`leinwand_kategorien`, matched to the category by name or slug, ignoring capitals and punctuation), the general own picture, the fixed motif, the project's photo. With the floor projection each face of the disc carries the picture of its category.
 
-The background (`grund_art`) is a colour, a gradient (`grund` to `grund2`, direction `grund_richtung`) or an image (`grund_bild`). `grund` stays a plain hex colour in every case: fog, curtain and the project view use it, so the project view is always the flat colour.
+The background (`grund_art`) is a colour, a gradient (`grund` to `grund2`, direction `grund_richtung`) or an image (`grund_bild`). `grund` stays a plain hex colour in every case: fog, curtain and the project view use it, so the project view is always the flat colour. In the project view, name, navigation, "zurück" and the arrows sit on a patch of `grund` so photos scrolling beneath do not hide them. Those patches switch on only once the curtain is fully closed and off as soon as it opens (`data-vorhang="zu"` on `.db`, set in the stage's frame loop); otherwise they would show as blocks over the gradient during the transition.
 
 A field that is new in the seed is missing in a database that is already set up. `~/code/caro-sicherung/felder-nachziehen.mjs` adds missing seed fields to a running site through the API.
 

@@ -1,7 +1,9 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
 import { defineConfig } from "astro/config";
+import { fileURLToPath } from "node:url";
 import emdash from "emdash/astro";
 
 // EmDash auf Cloudflare: Inhalte in D1, Fotos in R2, Admin unter /_emdash/admin.
@@ -19,6 +21,21 @@ export default defineConfig({
 			storage: r2({ binding: "MEDIA" }),
 			// Höchstens 20 MB pro Datei: mehr nimmt Cloudflares Bilddienst zum Verkleinern nicht an.
 			maxUploadSize: 20 * 1024 * 1024,
+			// Kopfzeilen auf der fertigen Antwort: verhindert, dass Cloudflare ein zweites Zählskript einfügt.
+			middleware: { outer: "./src/aussen.ts" },
+			// Karte „Besucher" auf dem Dashboard (Cloudflare Web Analytics), siehe src/plugins/besucher.ts.
+			plugins: [
+				// Anmeldelinks und Einladungen per Mail (Binding EMAIL in wrangler.jsonc).
+				cloudflareEmail({ from: { email: "noreply@carolinpflueger.de", name: "carolinpflueger.de" } }),
+				{
+					id: "besucher",
+					displayName: "Besucher",
+					description: "Besuchszahlen der letzten 30 Tage auf dem Dashboard",
+					version: "1.0.0",
+					format: "native",
+					entrypoint: fileURLToPath(new URL("./src/plugins/besucher.ts", import.meta.url)),
+				},
+			],
 			// Der Admin zeigt nur, was diese Seite benutzt. Die Seiten bleiben über ihre Adresse erreichbar.
 			admin: {
 				hiddenNavItems: [

@@ -5,7 +5,7 @@ import { kuerze, vorschauVon } from "../cms/vorschau";
 import { basisAdresse, PERSON_ID } from "../cms/adresse";
 import type { Absatz } from "../data/projects";
 
-const daten = await ladeDaten(Boolean(Astro.locals.user));
+const daten = await ladeDaten(Boolean(Astro.locals.user), (Astro.locals.user?.role ?? 0) >= 50);
 const { about, kontakt } = daten;
 // Die Kurzvorstellung als Beschreibung — alle Absätze, denn der erste ist oft nur eine Zeile („Carolin Pflüger (sie/ihr)").
 const intro = about.absaetze.filter((a) => a.art === "p").map((a) => a.text).join(" ");
@@ -25,7 +25,7 @@ const zeilenText = (a: Absatz) => (a.zeilen ?? []).map((zellen) => zellen.map((t
 >
 	<h1>{about.titel}</h1>
 	{
-		[...about.absaetze, ...about.lebenslauf].map((a) =>
+		[...about.absaetze, ...about.lebenslauf, ...about.impressum].map((a) =>
 			a.art === "tabelle" ? (
 				<ul>
 					{zeilenText(a).map((z) => (

@@ -48,6 +48,22 @@ const bildAbsolut = absolut(bild.src);
 const kanonisch = absolut(pfad ?? Astro.url.pathname);
 const leer = brauchtProjekte && daten.projekte.length === 0;
 const angemeldet = Boolean(Astro.locals.user);
+// „Bald hier": Solange Einstellungen → Allgemein → Website-Status auf Staging steht, sehen
+// Besucher nur Name, Beruf und Kontakt. Angemeldete sehen die ganze Seite. „Live schalten" im
+// Admin zeigt sie allen, ohne neuen Deploy.
+const baldHier = Boolean(einstellungen.staging) && !angemeldet;
+const grund = daten.buehne.grund ?? STANDARD.grund;
+// Schrift hell oder dunkel, je nach Helligkeit der Bühnenfarbe
+const hell = (() => {
+	const hex = /^#?([0-9a-f]{6})$/i.exec(grund)?.[1];
+	if (!hex) return false;
+	const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+	return 0.299 * r + 0.587 * g + 0.114 * b > 160;
+})();
+// Besucherzählung (Cloudflare Web Analytics, ohne Cookies) nur auf der eigenen Domain und nicht
+// für Angemeldete: Carolins eigene Besuche zählen nicht mit. Die Zahlen zeigt die Karte
+// „Besucher" im Admin (src/plugins/besucher.ts). Der Token ist öffentlich, er steht in jedem Seitenquelltext.
+const zaehlen = !angemeldet && !baldHier && /(^|\.)carolinpflueger\.de$/.test(Astro.url.hostname);
 
 const seite = createPublicPageContext({
 	Astro,
@@ -93,7 +109,7 @@ const person = {
 		{bild.w && bild.h && <meta property="og:image:height" content={String(bild.h)} />}
 		<meta property="og:image:alt" content={bild.alt} />
 		<meta name="twitter:image:alt" content={bild.alt} />
-		<meta name="theme-color" content={daten.buehne.grund ?? STANDARD.grund} />
+		<meta name="theme-color" content={grund} />
 		{/* Ein Favicon aus Einstellungen → Website-Identität setzt EmDash selbst; sonst gilt das feste. */}
 		{!einstellungen.favicon?.url && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -103,7 +119,17 @@ const person = {
 	<body>
 		<EmDashBodyStart page={seite} />
 		{
-			leer ? (
+			baldHier ? (
+				<main class="bald" style={`--grund: ${grund}; --schrift: ${hell ? "#141414" : "#ffffff"}`}>
+					<h1>{daten.kontakt.name}</h1>
+					<p>{daten.kontakt.untertitel || "Bühnen- und Kostümbild"}</p>
+					<p class="bald-hinweis">Bald hier.</p>
+					<p class="bald-kontakt">
+						<a href={`mailto:${daten.kontakt.email}`}>{daten.kontakt.email}</a>
+						{daten.kontakt.instagram && <a href={daten.kontakt.instagram} rel="me">Instagram</a>}
+					</p>
+				</main>
+			) : leer ? (
 				<main class="leer">
 					<h1>{daten.kontakt.name}</h1>
 					<p>Noch keine Projekte veröffentlicht.</p>
@@ -128,6 +154,7 @@ const person = {
 				</>
 			)
 		}
+		{zaehlen && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6ee325788b6d4e2caca1bc4387c9ee36", "spa": true}'></script>}
 		<EmDashBodyEnd page={seite} />
 	</body>
 </html>
@@ -153,6 +180,36 @@ const person = {
 		text-align: center;
 	}
 	.leer a {
+		border-bottom: 1px solid;
+	}
+	.bald {
+		min-height: 100vh;
+		min-height: 100dvh;
+		display: grid;
+		place-content: center;
+		gap: 6px;
+		padding: 24px;
+		text-align: center;
+		background: var(--grund);
+		color: var(--schrift);
+	}
+	.bald h1 {
+		font-size: clamp(28px, 6vw, 56px);
+		font-weight: 400;
+		letter-spacing: -0.01em;
+	}
+	.bald-hinweis {
+		margin-top: 28px;
+		font-style: italic;
+	}
+	.bald-kontakt {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 18px;
+		margin-top: 8px;
+	}
+	.bald-kontakt a {
 		border-bottom: 1px solid;
 	}
 </style>

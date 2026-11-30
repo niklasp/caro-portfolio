@@ -38,6 +38,7 @@ export interface Seiten {
   content?: PortableTextBlock[];
   lebenslauf?: PortableTextBlock[];
   lebenslauf_pdf?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  impressum?: PortableTextBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -50,6 +51,7 @@ export interface Buehne {
   id: string;
   slug: string | null;
   status: string;
+  stellwerk?: boolean;
   title: string;
   ansicht?: "Große Bilder untereinander, Text haftet seitlich" | "Jedes Bild in voller Spaltenbreite, Text haftet seitlich" | "Bildraster neben dem Text (ohne Scrollen)" | "Bildraster in voller Breite, Text darunter";
   leinwand?: "Rundhorizont" | "Vollbild (ganze Seite)" | "Oberer Bildschirmteil" | "Rundum-Panorama" | "Bodenprojektion" | "Schwebende Leinwand" | "Keine Leinwand";

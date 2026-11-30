@@ -13,7 +13,7 @@ import {
   STANDARD as WERK_STANDARD,
   type DrehConfig,
 } from './drehWerte'
-import { ANGEMELDET, BUEHNE } from '../data/projects'
+import { BUEHNE, STELLWERK } from '../data/projects'
 
 export * from './drehWerte'
 
@@ -33,8 +33,9 @@ const SPEICHER = 'drehbuehne-stellwerk'
 const BASIS = JSON.stringify(STANDARD)
 
 const lade = (): DrehConfig => {
-  // Besucher sehen immer den CMS-Stand — eigene Versuche gibt es nur mit Stellwerk.
-  if (!ANGEMELDET) return { ...STANDARD }
+  // Alle sehen den CMS-Stand. Eigene Versuche gibt es nur mit Stellwerk (Admins, im Eintrag „Bühne"
+  // eingeschaltet); ohne Panel blieben alte Versuche im Browser sonst unsichtbar hängen.
+  if (!STELLWERK) return { ...STANDARD }
   try {
     const roh = JSON.parse(localStorage.getItem(SPEICHER) ?? '{}')
     if (roh.basis !== BASIS) return { ...STANDARD }
@@ -50,8 +51,8 @@ export function useDrehConfig(): DrehConfig {
   const [stand, setStand] = useState<DrehConfig>(() => ({ ...cfg }))
 
   useEffect(() => {
-    // Das Panel ist ein Werkzeug für Angemeldete, kein Teil der Seite.
-    if (!ANGEMELDET) return
+    // Das Panel ist ein Werkzeug für Admins, kein Teil der Seite.
+    if (!STELLWERK) return
     const melde = () => {
       setStand({ ...cfg })
       try {
@@ -61,7 +62,7 @@ export function useDrehConfig(): DrehConfig {
       }
     }
 
-    // dat.gui lädt erst hier und nur für Angemeldete — Besucher bekommen das Paket nie.
+    // dat.gui lädt erst hier und nur mit Stellwerk — Besucher bekommen das Paket nie.
     let raeume: (() => void) | undefined
     let weg = false
     void import('dat.gui').then(({ GUI }) => {

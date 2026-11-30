@@ -636,8 +636,6 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 .db.detail .db-ecke {
   opacity: 1;
   pointer-events: auto;
-  background: var(--db-grund);
-  box-shadow: 0 0 0 6px var(--db-grund);
 }
 .db-pfeile button:hover { transform: translateY(-1px); }
 .db-beschreibung .db-titel {
@@ -742,11 +740,14 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 .db-zurueck:hover { border-bottom-color: currentColor; }
 .db.detail .db-zurueck { opacity: 1; pointer-events: auto; }
 /* Ohne Leiste muss die Schrift selbst lesbar bleiben, wenn ein helles Foto darunter durchzieht:
-   nur hinter Name, Zurück und Navigation liegt die Grundfarbe. Auf dem Grund sieht man davon
-   nichts. Der Schatten verbreitert die Fläche, ohne etwas zu verschieben. */
-.db.detail .kopf .name,
-.db.detail .kopf nav,
-.db.detail .db-zurueck {
+   hinter Name, Zurück, Navigation und Pfeilen liegt die Grundfarbe. Auf dem Grund sieht man davon
+   nichts. Der Schatten verbreitert die Fläche, ohne etwas zu verschieben. Das gilt erst, wenn der
+   Vorhang ganz zu ist (data-vorhang, gesetzt in Drehbuehne.tsx): vorher stünden die Flächen als
+   Flecken über dem Verlauf. */
+.db.detail[data-vorhang="zu"] .kopf .name,
+.db.detail[data-vorhang="zu"] .kopf nav,
+.db.detail[data-vorhang="zu"] .db-zurueck,
+.db.detail[data-vorhang="zu"] .db-ecke {
   background: var(--db-grund);
   box-shadow: 0 0 0 6px var(--db-grund);
 }

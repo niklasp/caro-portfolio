@@ -1471,6 +1471,12 @@ function Buehnenraum({
       u.uAspekt.value = aspekt
       ;(u.uFarbe.value as THREE.Color).set(cfg.grund)
     }
+    // Hinter Name, Navigation und Pfeilen liegt in der Projektansicht die Grundfarbe, damit
+    // darunter durchziehende Fotos die Schrift nicht stören. Sie erscheint erst, wenn der Vorhang
+    // ganz zu ist, und geht, sobald er sich öffnet; sonst stünden über dem Verlauf Farbflecken.
+    const zu = d.offen && d.t >= 1 ? 'zu' : ''
+    const wurzel = gl.domElement.closest<HTMLElement>('.db')
+    if (wurzel && (wurzel.dataset.vorhang ?? '') !== zu) wurzel.dataset.vorhang = zu
     if (schleier.current) {
       schleier.current.opacity = 0.9 * d.grossT
       schleier.current.color.set(cfg.grund)

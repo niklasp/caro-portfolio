@@ -83,6 +83,8 @@ export interface AboutSeite {
   absaetze: Absatz[]
   lebenslauf: Absatz[]
   pdf: string
+  // Impressum und Datenschutz, ganz unten auf About (#impressum)
+  impressum: Absatz[]
   ref?: string
 }
 
@@ -96,6 +98,8 @@ export interface Daten {
   about: AboutSeite
   // Im Admin angemeldet: nur dann erscheint das Stellwerk auf der Bühne.
   angemeldet: boolean
+  // Stellwerk-Panel zeigen: nur Admins, und nur wenn im Eintrag „Bühne" eingeschaltet
+  stellwerk: boolean
 }
 
 // Die Drehbühne baut ihre Listen schon beim Laden des Moduls — deshalb liest
@@ -110,6 +114,7 @@ export const KONTAKT: Kontakt = DATEN.kontakt
 export const BUEHNE: Partial<DrehConfig> = DATEN.buehne
 export const ABOUT: AboutSeite = DATEN.about
 export const ANGEMELDET: boolean = DATEN.angemeldet
+export const STELLWERK: boolean = DATEN.stellwerk
 
 export const permalink = (p: Projekt): string => p.slug
 export const findByPermalink = (link: string | null | undefined): Projekt | undefined =>

@@ -32,6 +32,9 @@
 		{ "pattern": "www.carolinpflueger.de", "custom_domain": true },
 	],
 	"workers_dev": true,
+	// Mails des Admins (Anmeldelink, Einladungen) über Cloudflare Email Sending, Absender
+	// noreply@carolinpflueger.de. Im Gratis-Tarif nur an bestätigte Adressen des Kontos.
+	"send_email": [{ "name": "EMAIL" }],
 	// General maintenance cron trigger
 	"triggers": {
 		"crons": ["* * * * *"],

@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { KONTAKT, type Projekt } from '../data/projects'
+import { ABOUT, KONTAKT, type Projekt } from '../data/projects'
 
 // Kopfzeile: links nur der Name (Carolins Wunsch — der Untertitel doppelte die Kategorien), Navigation rechts.
 export function Kopf({ hell = false }: { hell?: boolean }) {
@@ -23,6 +23,8 @@ export function Kopf({ hell = false }: { hell?: boolean }) {
         <a href={KONTAKT.instagram} target="_blank" rel="noreferrer">
           insta <span aria-hidden="true">↗</span>
         </a>
+        {/* Impressum und Datenschutz stehen ganz unten auf About; das Gesetz will sie von jeder Seite aus erreichbar. */}
+        {ABOUT.impressum.length > 0 && <Link to="/about#impressum">Impressum</Link>}
       </nav>
     </header>
   )
