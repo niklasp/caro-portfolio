@@ -8,9 +8,10 @@ import { feld, tipptImFeld, useBearbeitet, zeigtAuf } from '../data/bearbeiten'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useProjektUrlSync } from '../ui/permalink'
 import { Kopf, Fuss } from '../ui/Chrome'
+import { Fliesstext } from '../ansichten/Text'
 import { flags } from '../ui/flags'
 import { daempf } from './helpers'
-import { cfg, grundCss, useDrehConfig, LICHT_WIRKUNG, type DrehConfig, type Leinwand, type Licht } from './drehConfig'
+import { cfg, flachFarbe, grundCss, useDrehConfig, LICHT_WIRKUNG, type DrehConfig, type Leinwand, type Licht } from './drehConfig'
 import { ledRaster } from './ledSchrift'
 
 // Die Drehbühne.
@@ -1291,6 +1292,8 @@ function Flaeche({
 // Verlauf steht, über den ganzen Schirm — aus der Mitte als weicher Kreis, sonst als weiche
 // Blende von ihrer Seite — und zieht sich beim Schließen dorthin zurück. Eine einfarbige Bühne
 // blendet einfach über. Gerechnet in Bildschirmkoordinaten, damit der Kreis rund bleibt.
+// Steht die zweite Farbe des Verlaufs allein (grundProjekt), wächst der Vorhang von deren Seite:
+// aus der Mitte heißt das vom Rand nach innen.
 const VORHANG_ART = { blende: 0, kreis: 1, oben: 2, links: 3, diagonal: 4 } as const
 const vorhangArt = (c: DrehConfig) =>
   c.grundArt === 'farbe'
@@ -1302,6 +1305,7 @@ const vorhangArt = (c: DrehConfig) =>
         : c.grundRichtung === 'rechts'
           ? VORHANG_ART.links
           : VORHANG_ART.diagonal
+const vorhangGewendet = (c: DrehConfig) => c.grundArt === 'verlauf' && c.grundProjekt === 'zweite'
 
 function useVorhangMaterial() {
   return useMemo(
@@ -1314,6 +1318,7 @@ function useVorhangMaterial() {
           uT: { value: 0 },
           uArt: { value: 0 },
           uAspekt: { value: 1 },
+          uGewendet: { value: 0 },
         },
         vertexShader: /* glsl */ `
           varying vec2 vSchirm;
@@ -1326,6 +1331,7 @@ function useVorhangMaterial() {
           uniform float uT;
           uniform int uArt;
           uniform float uAspekt;
+          uniform float uGewendet;
           varying vec2 vSchirm;
           void main() {
             float a;
@@ -1340,6 +1346,7 @@ function useVorhangMaterial() {
               } else if (uArt == 2) s = 1.0 - q.y;
               else if (uArt == 3) s = q.x;
               else s = 0.5 * (q.x + 1.0 - q.y);
+              s = mix(s, 1.0 - s, uGewendet); // die zweite Farbe steht am anderen Ende
               float weich = 0.45; // breite, weiche Kante — sie geht in den Verlauf über
               float r = uT * (1.0 + weich);
               a = 1.0 - smoothstep(r - weich, r, s);
@@ -1469,7 +1476,8 @@ function Buehnenraum({
       u.uT.value = e
       u.uArt.value = vorhangArt(cfg)
       u.uAspekt.value = aspekt
-      ;(u.uFarbe.value as THREE.Color).set(cfg.grund)
+      u.uGewendet.value = vorhangGewendet(cfg) ? 1 : 0
+      ;(u.uFarbe.value as THREE.Color).set(flachFarbe(cfg))
     }
     // Hinter Name, Navigation und Pfeilen liegt in der Projektansicht die Grundfarbe, damit
     // darunter durchziehende Fotos die Schrift nicht stören. Sie erscheint erst, wenn der Vorhang
@@ -1479,7 +1487,7 @@ function Buehnenraum({
     if (wurzel && (wurzel.dataset.vorhang ?? '') !== zu) wurzel.dataset.vorhang = zu
     if (schleier.current) {
       schleier.current.opacity = 0.9 * d.grossT
-      schleier.current.color.set(cfg.grund)
+      schleier.current.color.set(flachFarbe(cfg))
     }
     // Die Farbfläche des Projekts schiebt sich hinter das Raster — wie im gedruckten Portfolio.
     if (farbe.current) {
@@ -1922,6 +1930,27 @@ export default function Drehbuehne() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // Eine lange Beschreibung rollt in ihrem Blatt (styles.css, max-height). Solange darunter noch
+  // Text folgt, läuft sie unten weich aus (data-mehr).
+  useEffect(() => {
+    const el = panel.current
+    if (!el) return
+    const miss = () => {
+      // nur wo das Blatt wirklich rollt — im schmalen Fenster steht der Text frei auf der Seite
+      const rolltSelbst = getComputedStyle(el).overflowY !== 'visible'
+      if (rolltSelbst && el.scrollHeight - el.clientHeight - el.scrollTop > 4) el.dataset.mehr = ''
+      else delete el.dataset.mehr
+    }
+    miss()
+    el.addEventListener('scroll', miss, { passive: true })
+    const waechter = new ResizeObserver(miss)
+    waechter.observe(el)
+    return () => {
+      el.removeEventListener('scroll', miss)
+      waechter.disconnect()
+    }
+  }, [p, detail])
+
   // Die Beschreibung reagiert leicht auf die Maus — wie ein schwebendes Blatt.
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -1969,7 +1998,7 @@ export default function Drehbuehne() {
   }
 
   return (
-    <div className={`db ansicht-${config.ansicht}${detail ? ' detail' : ''}${scrollt ? ' rollt' : ''}${gross !== null ? ' gross' : ''}`} ref={wurzel} style={{ '--db-text': config.text, '--db-grund': config.grund, '--raster-unten': `${Math.round(rasterUnten)}px`, '--spalte-text': `${Math.round(spalte.textL)}px`, '--spalte-text-b': `${Math.round(spalte.textB)}px` } as React.CSSProperties}>
+    <div className={`db ansicht-${config.ansicht}${detail ? ' detail' : ''}${scrollt ? ' rollt' : ''}${gross !== null ? ' gross' : ''}`} ref={wurzel} style={{ '--db-text': config.text, '--db-grund': flachFarbe(config), '--raster-unten': `${Math.round(rasterUnten)}px`, '--spalte-text': `${Math.round(spalte.textL)}px`, '--spalte-text-b': `${Math.round(spalte.textB)}px` } as React.CSSProperties}>
       <div
         className="buehne"
         ref={wrap}
@@ -2035,7 +2064,7 @@ export default function Drehbuehne() {
           </button>
         ))}
       </nav>
-      {einbettung && !p.videoDatei && !detail && (
+      {einbettung && !p.videoDatei && !p.videoNurProjekt && !detail && (
         <FilmHintergrund einbettung={einbettung} ar={filmAr} titel={p.titel} />
       )}
       {einbettung && detail && <FilmKachel key={`film-${p.slug}`} projekt={p} einbettung={einbettung} fenster={fenster} titel={p.titel} />}
@@ -2071,9 +2100,16 @@ export default function Drehbuehne() {
         <p className="db-meta ov-anim-2">
           <span {...feld(p.ref, 'rolle')}>{p.rolle}</span> · <span {...feld(p.ref, 'jahr')}>{p.jahr}</span> · <span {...feld(p.ref, 'ort')}>{p.ort}</span>
         </p>
-        <p className="db-blurb ov-anim-3" {...feld(p.ref, 'beschreibung')}>
-          {p.blurb}
-        </p>
+        {/* Rich Text öffnet im Bearbeitungsmodus den Admin; das alte Textfeld lässt sich an Ort und Stelle ändern. */}
+        {p.text ? (
+          <div className="db-blurb ov-anim-3">
+            <Fliesstext absaetze={p.text} feldName="content" eintrag={p.ref} />
+          </div>
+        ) : (
+          <p className="db-blurb ov-anim-3" {...feld(p.ref, 'beschreibung')}>
+            {p.blurb}
+          </p>
+        )}
         <div className="db-credits ov-anim-3" {...feld(p.ref, 'credits')}>
           {p.credits.map((c) => (
             <div key={c}>{c}</div>

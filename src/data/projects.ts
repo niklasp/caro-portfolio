@@ -34,10 +34,12 @@ export interface Projekt {
   ort: string
   kategorie: Kategorie
   farbe: string
-  blurb: string
+  blurb: string // Beschreibung ohne Auszeichnung, Absätze durch eine Leerzeile getrennt (Suchmaschinen, Vorschau)
+  text?: Absatz[] // Beschreibung aus dem Rich-Text-Feld; ohne sie zeigt die Bühne `blurb`
   credits: string[]
   links?: ProjektLink[]
   video?: string
+  videoNurProjekt?: true // der Film läuft nicht hinter der Bühne, nur als Kachel der Projektansicht
   videoDatei?: string
   bilder: Bild[]
   ref?: string // nur im Bearbeitungsmodus: EmDashs Marke für diesen Eintrag (src/data/bearbeiten.ts)
@@ -76,11 +78,22 @@ export interface Absatz {
   zeilen?: TextTeil[][][]
 }
 
+// Aussehen einer Textseite, aus ihren Feldern „Hintergrund der Seite", „Textfarbe" und den Größen.
+// Was fehlt, bleibt beim Standard: weißer Grund, schwarzer Text, 13 px.
+export interface Aussehen {
+  grund?: string // Hintergrund als CSS: eine Farbe oder ein Verlauf
+  grundBild?: string // Adresse eines Hintergrundbilds; es liegt über `grund`
+  text?: string // Textfarbe, #rrggbb
+  textPx?: number // Größe des Fließtexts
+  titelPx?: number // Größe der Überschriften (H1, H2); ohne: wie der Text. Die kleinen (H3) wachsen ein Stück mit.
+}
+
 // Eine Seite aus „Seiten" (Kontakt, Impressum): Titel, Foto, Text.
 export interface TextSeite {
   titel: string
   bild?: Bild
   absaetze: Absatz[]
+  aussehen?: Aussehen
   // Marke des Eintrags für den Bearbeitungsmodus (sonst leer)
   ref?: string
 }

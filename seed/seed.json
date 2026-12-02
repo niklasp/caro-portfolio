@@ -78,8 +78,14 @@
 					"type": "integer"
 				},
 				{
+					"slug": "content",
+					"label": "Beschreibung (mit Absätzen, fett, kursiv und Links)",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
 					"slug": "beschreibung",
-					"label": "Beschreibung",
+					"label": "Beschreibung ohne Formatierung (alt; erscheint nur, solange das Feld darüber leer ist)",
 					"type": "text",
 					"searchable": true
 				},
@@ -132,6 +138,11 @@
 					"type": "url"
 				},
 				{
+					"slug": "video_nur_projekt",
+					"label": "Video nicht groß hinter der Bühne zeigen (es läuft dann nur in der Projektansicht bei den Fotos)",
+					"type": "boolean"
+				},
+				{
 					"slug": "video_datei",
 					"label": "Video-Datei für die Leinwand (Pfad oder Adresse einer mp4)",
 					"type": "string"
@@ -180,6 +191,92 @@
 					"label": "Work selection (nur About; das Jahr als Überschrift, darunter je Arbeit ein Absatz; ein fett oder kursiv gesetzter Titel eines Projekts verlinkt von selbst auf die Bühne)",
 					"type": "portableText",
 					"searchable": true
+				},
+				{
+					"slug": "grund_art",
+					"label": "Hintergrund der Seite: Art",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Farbe",
+							"Farbverlauf",
+							"Bild"
+						]
+					},
+					"defaultValue": "Farbe"
+				},
+				{
+					"slug": "grund",
+					"label": "Hintergrund der Seite: Farbe (leer = weiß)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "grund2",
+					"label": "Hintergrund der Seite: zweite Farbe für den Farbverlauf",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "grund_richtung",
+					"label": "Hintergrund der Seite: Richtung des Farbverlaufs",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Von oben nach unten",
+							"Von links nach rechts",
+							"Diagonal",
+							"Aus der Mitte"
+						]
+					}
+				},
+				{
+					"slug": "grund_bild",
+					"label": "Hintergrund der Seite: Bild (für die Art „Bild“)",
+					"type": "image"
+				},
+				{
+					"slug": "text_farbe",
+					"label": "Textfarbe (leer = schwarz, auf dunkler Hintergrundfarbe weiß; über einem Bild selbst wählen)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "text_groesse",
+					"label": "Textgröße",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Normal",
+							"Größer",
+							"Groß",
+							"Sehr groß"
+						]
+					},
+					"defaultValue": "Normal"
+				},
+				{
+					"slug": "titel_groesse",
+					"label": "Größe der Überschriften (kleine Zwischenüberschriften wachsen ein Stück mit)",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Wie der Text",
+							"Größer",
+							"Groß",
+							"Sehr groß"
+						]
+					},
+					"defaultValue": "Wie der Text"
 				}
 			]
 		},
@@ -322,7 +419,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^#[0-9a-fA-F]{6}$"
-					}
+					},
+					"widget": "farbwahl:farbe"
 				},
 				{
 					"slug": "grund2",
@@ -330,7 +428,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^#[0-9a-fA-F]{6}$"
-					}
+					},
+					"widget": "farbwahl:farbe"
 				},
 				{
 					"slug": "grund_richtung",
@@ -346,6 +445,18 @@
 					}
 				},
 				{
+					"slug": "grund_projekt",
+					"label": "Hintergrund: Farbe der Projektansicht und des Anfangsbildschirms",
+					"type": "select",
+					"defaultValue": "Erste Farbe",
+					"validation": {
+						"options": [
+							"Erste Farbe",
+							"Zweite Farbe"
+						]
+					}
+				},
+				{
 					"slug": "grund_bild",
 					"label": "Hintergrund: Bild (für die Art „Bild“)",
 					"type": "image"
@@ -356,7 +467,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^#[0-9a-fA-F]{6}$"
-					}
+					},
+					"widget": "farbwahl:farbe"
 				},
 				{
 					"slug": "scheibe",
@@ -364,7 +476,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^#[0-9a-fA-F]{6}$"
-					}
+					},
+					"widget": "farbwahl:farbe"
 				},
 				{
 					"slug": "licht",
@@ -546,7 +659,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^#[0-9a-fA-F]{6}$"
-					}
+					},
+					"widget": "farbwahl:farbe"
 				},
 				{
 					"slug": "lauf_text",

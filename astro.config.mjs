@@ -35,6 +35,17 @@ export default defineConfig({
 					format: "native",
 					entrypoint: fileURLToPath(new URL("./src/plugins/besucher.ts", import.meta.url)),
 				},
+				// Farbwähler für Farbfelder im Admin (Felder mit "widget": "farbwahl:farbe"), siehe src/plugins/farbwahl.ts.
+				// Ein eigenes Plugin: ein React-Editor (adminEntry) würde die Block-Kit-Karte von „Besucher" abschalten.
+				{
+					id: "farbwahl",
+					displayName: "Farbwahl",
+					description: "Farbwähler für die Farbfelder von Bühne und Seiten",
+					version: "1.0.0",
+					format: "native",
+					entrypoint: fileURLToPath(new URL("./src/plugins/farbwahl.ts", import.meta.url)),
+					adminEntry: "/src/plugins/farbwahl-admin.tsx",
+				},
 			],
 			// Der Admin zeigt nur, was diese Seite benutzt. Die Seiten bleiben über ihre Adresse erreichbar.
 			admin: {

@@ -31,7 +31,7 @@ const basis = await basisAdresse(Astro.url);
 const werk = projekt && {
 	"@type": "CreativeWork",
 	name: projekt.titel,
-	description: projekt.blurb || undefined,
+	description: projekt.blurb.replace(/\s+/g, " ") || undefined,
 	dateCreated: projekt.jahrNum ? String(projekt.jahrNum) : undefined,
 	locationCreated: projekt.ort ? { "@type": "Place", name: projekt.ort } : undefined,
 	contributor: { "@id": PERSON_ID(basis) },
@@ -59,7 +59,7 @@ const gruppen = daten.kategorien
 			<article>
 				<h1>{projekt.titel}</h1>
 				<p>{angaben(projekt)}</p>
-				{projekt.blurb && <p>{projekt.blurb}</p>}
+				{projekt.blurb.split(/\n{2,}/).filter(Boolean).map((absatz) => <p>{absatz}</p>)}
 				{projekt.credits.length > 0 && (
 					<ul>
 						{projekt.credits.map((c) => (

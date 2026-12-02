@@ -15,11 +15,13 @@ export interface Projekte {
   ort?: string;
   farbe?: "Blau" | "Orange" | "Magenta" | "Pink";
   position?: number;
+  content?: PortableTextBlock[];
   beschreibung?: string;
   credits?: string;
   bilder?: { "bild": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
   links?: { "label": string; "url": string }[];
   video?: string;
+  video_nur_projekt?: boolean;
   video_datei?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -38,6 +40,14 @@ export interface Seiten {
   content?: PortableTextBlock[];
   lebenslauf?: PortableTextBlock[];
   werke?: PortableTextBlock[];
+  grund_art?: "Farbe" | "Farbverlauf" | "Bild";
+  grund?: string;
+  grund2?: string;
+  grund_richtung?: "Von oben nach unten" | "Von links nach rechts" | "Diagonal" | "Aus der Mitte";
+  grund_bild?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  text_farbe?: string;
+  text_groesse?: "Normal" | "Größer" | "Groß" | "Sehr groß";
+  titel_groesse?: "Wie der Text" | "Größer" | "Groß" | "Sehr groß";
   lebenslauf_pdf?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
   impressum?: PortableTextBlock[];
   createdAt: Date;
@@ -66,6 +76,7 @@ export interface Buehne {
   grund?: string;
   grund2?: string;
   grund_richtung?: "Von oben nach unten" | "Von links nach rechts" | "Diagonal" | "Aus der Mitte";
+  grund_projekt?: "Erste Farbe" | "Zweite Farbe";
   grund_bild?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   text?: string;
   scheibe?: string;

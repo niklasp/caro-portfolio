@@ -3,7 +3,7 @@ import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { getSiteSettings } from "emdash";
 import type { Daten } from "../data/projects";
-import { STANDARD } from "../ideas/drehWerte";
+import { flachFarbe } from "../ideas/drehWerte";
 import { vorschauVon, type Vorschau } from "../cms/vorschau";
 import { basisAdresse, PERSON_ID } from "../cms/adresse";
 import Wurzel from "../Wurzel";
@@ -29,9 +29,12 @@ interface Props {
 	brauchtProjekte?: boolean;
 	// Bearbeitungsmodus: Marke des Eintrags, den diese Adresse zeigt (sonst leer).
 	eintragRef?: string;
+	// Textseiten mit eigenem Hintergrund (CSS): füllt das Fenster, bis React die Seite zeichnet —
+	// sonst blitzt eine dunkle Seite beim Laden weiß auf. Der Rahmen (src/ansichten/Text.tsx) räumt die Ebene ab.
+	grundVorab?: string;
 }
 
-const { daten, titel, beschreibung, vorschau, pfad, strukturiert = [], brauchtProjekte = false, eintragRef } = Astro.props;
+const { daten, titel, beschreibung, vorschau, pfad, strukturiert = [], brauchtProjekte = false, eintragRef, grundVorab } = Astro.props;
 
 const einstellungen = await getSiteSettings();
 const basis = await basisAdresse(Astro.url);
@@ -52,7 +55,8 @@ const angemeldet = Boolean(Astro.locals.user);
 // Besucher nur Name, Beruf und Kontakt. Angemeldete sehen die ganze Seite. „Live schalten" im
 // Admin zeigt sie allen, ohne neuen Deploy.
 const baldHier = Boolean(einstellungen.staging) && !angemeldet;
-const grund = daten.buehne.grund ?? STANDARD.grund;
+// die Farbe, die auf der Bühne allein steht (Projektansicht, Anfangsbildschirm)
+const grund = flachFarbe(daten.buehne);
 // Schrift hell oder dunkel, je nach Helligkeit der Bühnenfarbe
 const hell = (() => {
 	const hex = /^#?([0-9a-f]{6})$/i.exec(grund)?.[1];
@@ -147,6 +151,7 @@ const person = {
 						   Seite — die React-Insel steht dann noch nicht, deshalb liegt die Marke hier. */
 						eintragRef && <span hidden data-emdash-ref={eintragRef} />
 					}
+					{grundVorab && <div id="seiten-grund-vorab" style={`position: fixed; inset: 0; z-index: -1; background: ${grundVorab}`} />}
 					<div class="ohne-skript"><slot /></div>
 					<noscript><style is:inline>.ohne-skript { display: block !important; }</style></noscript>
 					<script type="application/json" id="caro-daten" set:html={json} />

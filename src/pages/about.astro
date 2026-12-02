@@ -19,6 +19,7 @@ const basis = await basisAdresse(Astro.url);
 	vorschau={about.bild && vorschauVon(about.bild, kontakt.name)}
 	strukturiert={[{ "@type": "ProfilePage", url: `${basis}/about`, mainEntity: { "@id": PERSON_ID(basis) } }]}
 	eintragRef={about.ref}
+	grundVorab={about.aussehen?.grund}
 >
 	<h1>{about.titel}</h1>
 	<TextOhneSkript absaetze={about.absaetze} />

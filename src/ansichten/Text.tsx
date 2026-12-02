@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { PROJEKTE, originalVon, type Absatz, type Projekt, type TextTeil } from '../data/projects'
+import { PROJEKTE, originalVon, type Absatz, type Aussehen, type Projekt, type TextTeil } from '../data/projects'
 import { imAdmin, tipptImFeld, zeigtAuf } from '../data/bearbeiten'
+import { useAuftritt } from './auftritt'
 
 // Bausteine der Textseiten (About, Kontakt, Impressum): Rich Text aus dem CMS, die Bildvorschau
 // für Links auf Projekte und was jede dieser Seiten beim Öffnen tut.
@@ -164,8 +165,37 @@ export const original = (e: { currentTarget: HTMLImageElement }) => {
   if (adresse) e.currentTarget.src = adresse
 }
 
-// Seitentitel, Eintrag für EmDashs Leiste, Esc schließt die Seite, Sprung zu #anker.
+// Rahmen einer Textseite: trägt ihr Aussehen aus dem CMS (Hintergrund, Textfarbe, Größen) als
+// CSS-Variablen; die Kopfzeile steht mit darin, damit sie die Textfarbe übernimmt. Der Hintergrund
+// ist eine feste Ebene über das ganze Fenster — so bleibt ein Verlauf beim Scrollen stehen.
+// Ohne Angaben ändert der Rahmen nichts (styles.css, .textseite).
+export function Rahmen({ aussehen, children }: { aussehen?: Aussehen; children: ReactNode }) {
+  // Bis React steht, füllt die Ebene aus Seite.astro das Fenster; jetzt übernimmt die eigene.
+  useLayoutEffect(() => {
+    document.getElementById('seiten-grund-vorab')?.remove()
+  }, [])
+  const a = aussehen ?? {}
+  const stil = {
+    ...(a.text ? { '--tinte': a.text, '--grau': `color-mix(in srgb, ${a.text} 60%, transparent)` } : {}),
+    ...(a.textPx ? { '--seite-text': `${a.textPx}px`, '--seite-skala': a.textPx / 13 } : {}),
+    // Kleine Überschriften (H3: die Jahre der Work selection, die Abschnitte im Impressum) wachsen ein Stück mit
+    ...(a.titelPx ? { '--seite-titel': `${a.titelPx}px`, '--seite-titel-klein': `${Math.round((a.textPx ?? 13) + (a.titelPx - (a.textPx ?? 13)) * 0.4)}px` } : {}),
+  } as CSSProperties
+  return (
+    <div className={a.titelPx ? 'textseite titel-gross' : 'textseite'} style={stil}>
+      {(a.grund || a.grundBild) && (
+        <div className="textseite-grund" style={{ background: a.grund }}>
+          {a.grundBild && <img src={a.grundBild} alt="" onError={original} />}
+        </div>
+      )}
+      {children}
+    </div>
+  )
+}
+
+// Seitentitel, Eintrag für EmDashs Leiste, Esc schließt die Seite, Sprung zu #anker, Auftritt der Blöcke.
 export function useTextSeite(titel: string, eintrag: string | undefined) {
+  useAuftritt(Boolean(eintrag))
   const navigate = useNavigate()
   const { hash } = useLocation()
   useEffect(() => {

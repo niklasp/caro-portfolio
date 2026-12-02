@@ -43,6 +43,14 @@ export const GRUND_ARTEN = {
 } as const
 export type GrundArt = (typeof GRUND_ARTEN)[keyof typeof GRUND_ARTEN]
 
+// Welche der beiden Farben allein steht: in der Projektansicht, im Vorhang dorthin und auf dem
+// Anfangsbildschirm (und auf der Seite „Bald hier").
+export const GRUND_FLAECHEN = {
+  'Erste Farbe': 'erste',
+  'Zweite Farbe': 'zweite',
+} as const
+export type GrundFlaeche = (typeof GRUND_FLAECHEN)[keyof typeof GRUND_FLAECHEN]
+
 export const GRUND_RICHTUNGEN = {
   'Von oben nach unten': 'unten',
   'Von links nach rechts': 'rechts',
@@ -89,10 +97,11 @@ export interface DrehConfig {
   leinwandHell: number
   leinwandMotiv: Motiv // festes Motiv statt des Projektfotos
   leinwandBild: string // hochgeladenes Bild (Objekt-URL) — überstimmt beides
-  grund: string // Hintergrundfarbe — auch Anfang des Verlaufs und die Farbe der Projektansicht
+  grund: string // Hintergrundfarbe — auch Anfang des Verlaufs, Nebel der Bühne und (ohne andere Wahl in grundProjekt) die Farbe der Projektansicht
   grundArt: GrundArt
   grund2: string // Verlauf: zweite Farbe
   grundRichtung: GrundRichtung
+  grundProjekt: GrundFlaeche // Projektansicht und Anfangsbildschirm: `grund` oder `grund2`
   grundBild: string // Hintergrundbild (Adresse oder im Stellwerk hochgeladen)
   text: string
   scheibe: string
@@ -136,6 +145,7 @@ export const STANDARD: DrehConfig = {
   grundArt: 'farbe',
   grund2: '#000000',
   grundRichtung: 'unten',
+  grundProjekt: 'erste',
   grundBild: '',
   text: '#ffffff',
   scheibe: '#4a4a4a',
@@ -177,6 +187,10 @@ export const LICHT_WIRKUNG: Record<Licht, { vornSkala: number; rest: number }> =
 }
 
 export { LED_STILE }
+
+// Die Farbe, die allein steht (Projektansicht, Vorhang, Anfangsbildschirm, „Bald hier").
+export const flachFarbe = (c: Partial<Pick<DrehConfig, 'grund' | 'grund2' | 'grundProjekt'>>): string =>
+  c.grundProjekt === 'zweite' ? (c.grund2 ?? STANDARD.grund2) : (c.grund ?? STANDARD.grund)
 
 const VERLAUF_WINKEL: Record<GrundRichtung, string> = { unten: '180deg', rechts: '90deg', diagonal: '135deg', mitte: '' }
 

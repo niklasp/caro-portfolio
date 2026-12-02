@@ -4,6 +4,7 @@ import {
   ANSICHTEN,
   AUFSTELLUNGEN,
   GRUND_ARTEN,
+  GRUND_FLAECHEN,
   GRUND_RICHTUNGEN,
   LEINWAENDE,
   LED_STILE,
@@ -170,11 +171,12 @@ function baue(GUI: typeof Panel, melde: () => void): () => void {
   farben.addColor(cfg, 'grund').name('Farbe').onChange(melde)
   farben.addColor(cfg, 'grund2').name('Verlauf: zweite Farbe').onChange(melde)
   farben.add(cfg, 'grundRichtung', GRUND_RICHTUNGEN).name('Verlauf: Richtung').onChange(melde)
+  farben.add(cfg, 'grundProjekt', GRUND_FLAECHEN).name('Projektansicht').onChange(melde)
   farben.add(aktionen, 'grundHochladen').name('Hintergrundbild hochladen …')
   farben.add(aktionen, 'grundBildWeg').name('hochgeladenes Bild entfernen')
   farben.addColor(cfg, 'text').name('Text').onChange(melde)
   farben.addColor(cfg, 'scheibe').name('Scheibe').onChange(melde)
-  mitStandard(farben, ['grundArt', 'grund', 'grund2', 'grundRichtung', 'text', 'scheibe'], aktionen.grundBildWeg)
+  mitStandard(farben, ['grundArt', 'grund', 'grund2', 'grundRichtung', 'grundProjekt', 'text', 'scheibe'], aktionen.grundBildWeg)
   farben.open()
 
   const licht = gui.addFolder('Licht')

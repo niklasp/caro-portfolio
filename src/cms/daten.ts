@@ -1,12 +1,13 @@
 import { getEmDashCollection, getEmDashEntry, getSiteSettings, getTaxonomyTerms } from 'emdash'
 import type { MediaValue, PortableTextBlock } from 'emdash'
-import type { Absatz, Bild, Daten, KategorieEintrag, Projekt, TextTeil } from '../data/projects'
+import type { Absatz, Aussehen, Bild, Daten, KategorieEintrag, Projekt, TextTeil } from '../data/projects'
 import { lebenslaufAlsText, type AlterLebenslauf } from './lebenslaufText'
 import { KONTAKT_FEST } from '../data/kontakt'
 import {
   ANSICHTEN,
   AUFSTELLUNGEN,
   GRUND_ARTEN,
+  GRUND_FLAECHEN,
   GRUND_RICHTUNGEN,
   LED_STILE,
   LEINWAENDE,
@@ -14,6 +15,7 @@ import {
   MOTIVE,
   PASSUNGEN,
   STANDARD,
+  grundCss,
   type DrehConfig,
 } from '../ideas/drehWerte'
 
@@ -83,6 +85,7 @@ const KARTEN: Partial<Record<keyof DrehConfig, Record<string, string>>> = {
   laufSchrift: LED_STILE,
   grundArt: GRUND_ARTEN,
   grundRichtung: GRUND_RICHTUNGEN,
+  grundProjekt: GRUND_FLAECHEN,
 }
 // Bilder kommen nicht als Text aus dem Eintrag, sondern als Mediathek-Bild.
 const BILDER: Partial<Record<keyof DrehConfig, string>> = { leinwandBild: 'leinwand_bild', grundBild: 'grund_bild' }
@@ -115,6 +118,46 @@ function alsBuehne(daten: object | undefined): Partial<DrehConfig> {
     if (bild) aus[schluessel] = bild.src
   }
   return aus as Partial<DrehConfig>
+}
+
+// Aussehen der Textseiten (About, Kontakt, Impressum): Auswahltexte der Felder → Pixel.
+// Die Texte müssen so in seed/seed.json stehen.
+const TEXT_GROESSEN: Record<string, number> = { Normal: 13, Größer: 15, Groß: 17, 'Sehr groß': 20 }
+const TITEL_GROESSEN: Record<string, number> = { Größer: 18, Groß: 24, 'Sehr groß': 34 } // „Wie der Text": kein Eintrag
+const farbwert = (wert: unknown): string | undefined => (typeof wert === 'string' && /^#[0-9a-f]{6}$/i.test(wert.trim()) ? wert.trim() : undefined)
+// Helligkeit einer Farbe, 0 (schwarz) bis 255 (weiß)
+const helligkeit = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  return 0.299 * r + 0.587 * g + 0.114 * b
+}
+
+// Der Hintergrund ist derselbe Baukasten wie der der Bühne (Farbe, Farbverlauf, Bild). Ohne Farbe
+// bleibt die Seite weiß. Ohne Textfarbe wird der Text auf dunklem Grund weiß, sonst schwarz.
+function alsAussehen(daten: object | undefined): { aussehen?: Aussehen } {
+  if (!daten) return {}
+  const d = daten as Record<string, unknown>
+  const art = GRUND_ARTEN[d.grund_art as keyof typeof GRUND_ARTEN] ?? 'farbe'
+  const grund = farbwert(d.grund)
+  const grund2 = farbwert(d.grund2) ?? grund
+  const aus: Aussehen = {}
+  if (grund && grund2) {
+    const grundRichtung = GRUND_RICHTUNGEN[d.grund_richtung as keyof typeof GRUND_RICHTUNGEN] ?? STANDARD.grundRichtung
+    aus.grund = grundCss({ grundArt: art, grund, grund2, grundRichtung })
+  }
+  const bild = art === 'bild' ? alsBild(d.grund_bild) : undefined
+  if (bild) aus.grundBild = bild.src
+  const text = farbwert(d.text_farbe)
+  if (text) aus.text = text
+  else if (grund && grund2 && !bild) {
+    const mittel = art === 'verlauf' ? (helligkeit(grund) + helligkeit(grund2)) / 2 : helligkeit(grund)
+    if (mittel <= 150) aus.text = '#ffffff'
+  }
+  const textPx = TEXT_GROESSEN[String(d.text_groesse)]
+  if (textPx && textPx !== 13) aus.textPx = textPx
+  // Überschriften bleiben größer als der Text, auch bei „Sehr groß" (20 px) mit „Größer" (18 px)
+  const titelPx = TITEL_GROESSEN[String(d.titel_groesse)]
+  if (titelPx) aus.titelPx = Math.max(titelPx, Math.round((textPx ?? 13) * 1.25))
+  return Object.keys(aus).length ? { aussehen: aus } : {}
 }
 
 // Auszeichnungen aus dem Editor (Portable Text) → Schalter am Textstück.
@@ -256,6 +299,10 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
       .map((l) => ({ label: text(l?.label), url: text(l?.url) }))
       .filter((l) => l.label && l.url)
 
+    // Beschreibung: das Rich-Text-Feld `content`; solange es leer ist, das alte Textfeld `beschreibung`.
+    const reich = alsText(d.content)
+    const beschreibung = reich.length ? reich.map((a) => a.text).filter(Boolean).join('\n\n') : text(d.beschreibung)
+
     liste.push({
       slug: eintrag.id,
       titel: text(d.title) || eintrag.id,
@@ -265,7 +312,8 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
       ort: text(d.ort),
       kategorie,
       farbe: FARBEN[text(d.farbe)] ?? FARBEN.Blau,
-      blurb: text(d.beschreibung),
+      blurb: beschreibung,
+      ...(reich.length ? { text: reich } : {}),
       credits: text(d.credits)
         .split('\n')
         .map((z) => z.trim())
@@ -273,6 +321,8 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
       ...(links.length ? { links } : {}),
       // wie eingegeben; welche Vimeo- und YouTube-Links gehen, entscheidet src/data/video.ts
       ...(text(d.video) ? { video: text(d.video) } : {}),
+      // angekreuzt: der Film bleibt aus der Übersicht und steht nur in der Projektansicht
+      ...(d.video_nur_projekt ? { videoNurProjekt: true as const } : {}),
       ...(text(d.video_datei) ? { videoDatei: text(d.video_datei) } : {}),
       bilder,
       ...marke(eintrag),
@@ -309,6 +359,7 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
       absaetze: alsText(aboutDaten?.content),
       lebenslauf: verlinke(lebenslauf, liste),
       werke: verlinke(alsText(aboutDaten?.werke), liste),
+      ...alsAussehen(aboutDaten),
       ...marke(about.entry),
     },
     // Ohne eigenes Foto zeigt Kontakt das Porträt von About.
@@ -316,12 +367,14 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
       titel: kontaktDaten?.title?.trim() || 'Kontakt',
       bild: alsBild(kontaktDaten?.bild) ?? alsBild(aboutDaten?.bild),
       absaetze: alsText(kontaktDaten?.content),
+      ...alsAussehen(kontaktDaten),
       ...marke(kontaktSeite.entry),
     },
     // Übergang: bis es den Eintrag „impressum" gibt, gilt das alte Feld `impressum` von About.
     impressum: {
       titel: impressumDaten?.title?.trim() || 'Impressum',
       absaetze: impressumDaten ? alsText(impressumDaten.content) : alsText((aboutDaten as { impressum?: PortableTextBlock[] } | undefined)?.impressum),
+      ...alsAussehen(impressumDaten),
       ...marke(impressum.entry),
     },
   }
