@@ -300,6 +300,15 @@
 					"required": true
 				},
 				{
+					"slug": "start_projekt",
+					"label": "Startprojekt: dieses Projekt steht vorn, wenn die Website geöffnet wird (leer = das erste Projekt der ersten Kategorie)",
+					"type": "reference",
+					"validation": {
+						"targetCollection": "projekte",
+						"multiple": false
+					}
+				},
+				{
 					"slug": "ansicht",
 					"label": "Projektansicht: Aufbau",
 					"type": "select",

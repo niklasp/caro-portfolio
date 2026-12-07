@@ -3,7 +3,7 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
 
 export interface Projekte {
   id: string;
@@ -113,10 +113,17 @@ export interface Buehne {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface BuehneReferences {
+  start_projekt: ReferencePage<Projekte>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
     projekte: Projekte;
     seiten: Seiten;
     buehne: Buehne;
+  }
+  interface EmDashCollectionReferences {
+    buehne: BuehneReferences;
   }
 }

@@ -261,7 +261,8 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
     getEmDashCollection('projekte', { limit: 500 }),
     getTaxonomyTerms('category'),
     getSiteSettings(),
-    getEmDashEntry('buehne', 'drehbuehne'),
+    // mit dem Startprojekt: ein Verweis auf ein Projekt, er steht nicht in `data`
+    getEmDashEntry('buehne', 'drehbuehne', { references: { start_projekt: true } }),
     getEmDashEntry('seiten', 'about'),
     getEmDashEntry('seiten', 'kontakt'),
     getEmDashEntry('seiten', 'impressum'),
@@ -332,6 +333,10 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
   // Nur Kategorien mit Projekten bekommen eine Seite der Bühne.
   const kategorien = alleKategorien.filter((k) => liste.some((p) => p.kategorie === k.id))
 
+  // Startprojekt (Bühne → „Startprojekt"): gilt nur, wenn es auf der Bühne steht — veröffentlicht und mit Foto.
+  const startSlug = buehne.entry?.references?.start_projekt?.entries[0]?.id
+  const start = liste.find((p) => p.slug === startSlug)?.slug
+
   // About: Porträt und Kurzvorstellung, darunter Vita (Feld `lebenslauf`) und Work selection (`werke`).
   const aboutDaten = about.entry?.data
   let lebenslauf = alsText(aboutDaten?.lebenslauf)
@@ -345,6 +350,7 @@ export async function ladeDaten(angemeldet: boolean, istAdmin = false): Promise<
   return {
     kategorien,
     projekte: liste,
+    ...(start ? { start } : {}),
     kontakt: {
       name: einstellungen.title?.trim() || 'Carolin Pflüger',
       untertitel: einstellungen.tagline?.trim() ?? '',

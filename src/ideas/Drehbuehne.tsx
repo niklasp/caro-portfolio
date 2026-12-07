@@ -3,7 +3,7 @@ import { Canvas, useFrame, useLoader, useThree, type ThreeElements } from '@reac
 import * as THREE from 'three'
 import { useProgress } from '@react-three/drei'
 import { videoEinbettung, type Einbettung } from '../data/video'
-import { KATEGORIEN, KONTAKT, byKategorie, findByPermalink, originalVon, type Projekt } from '../data/projects'
+import { KATEGORIEN, KONTAKT, START, byKategorie, findByPermalink, originalVon, type Projekt } from '../data/projects'
 import { feld, tipptImFeld, useBearbeitet, zeigtAuf } from '../data/bearbeiten'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useProjektUrlSync } from '../ui/permalink'
@@ -1691,9 +1691,9 @@ export default function Drehbuehne() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Start aus der URL: das Projekt bestimmt Kategorie (= Münzseite) und Stellung.
+  // Start: das Projekt aus der URL, sonst das Startprojekt. Es bestimmt Kategorie (= Münzseite) und Stellung.
   const start = useMemo(() => {
-    const pr = findByPermalink(linkParam)
+    const pr = findByPermalink(linkParam) ?? START
     const kat = pr ? KATEGORIEN.findIndex((k) => k.id === pr.kategorie) : 0
     return { kat, index: pr ? SAMMLUNG[kat].indexOf(pr) : 0 }
   }, [])

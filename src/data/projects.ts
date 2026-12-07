@@ -109,6 +109,8 @@ export interface AboutSeite extends TextSeite {
 export interface Daten {
   kategorien: KategorieEintrag[]
   projekte: Projekt[]
+  // Slug des Startprojekts (Admin: Bühne → „Startprojekt"); ohne: das erste Projekt der ersten Kategorie
+  start?: string
   kontakt: Kontakt
   buehne: Partial<DrehConfig>
   about: AboutSeite
@@ -139,5 +141,8 @@ export const STELLWERK: boolean = DATEN.stellwerk
 export const permalink = (p: Projekt): string => p.slug
 export const findByPermalink = (link: string | null | undefined): Projekt | undefined =>
   PROJEKTE.find((p) => p.slug === link)
+
+// Das Startprojekt aus dem Admin: mit ihm beginnt die Bühne, wenn kein Projekt in der Adresse steht.
+export const START: Projekt | undefined = findByPermalink(DATEN.start)
 
 export const byKategorie = (k: Kategorie): Projekt[] => PROJEKTE.filter((p) => p.kategorie === k)
