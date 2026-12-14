@@ -1,0 +1,4012 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Carolin Pflüger",
+		"description": "Portfolio von Carolin Pflüger: Projekte, Kategorien der Drehbühne, Seiten und Bühneneinstellungen.",
+		"author": "Carolin Pflüger"
+	},
+	"settings": {
+		"title": "Carolin Pflüger",
+		"tagline": "Bühnen-, Kostümbildnerin, Kunstvermittlerin",
+		"seo": {
+			"titleSeparator": "—"
+		}
+	},
+	"collections": [
+		{
+			"slug": "projekte",
+			"label": "Projekte",
+			"labelSingular": "Projekt",
+			"description": "Jedes Projekt steht mit seinen Fotos auf der Drehbühne. Die Kategorie (rechts im Editor) bestimmt die Seite der Bühne, „Reihenfolge\" den Platz darauf.",
+			"icon": "briefcase",
+			"sortOrder": 1,
+			"admin": {
+				"listColumns": [
+					"jahr",
+					"ort",
+					"position"
+				]
+			},
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
+			"urlPattern": "/drehbuehne/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Titel",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "rolle",
+					"label": "Rolle (z. B. Bühne und Kostüm)",
+					"type": "string"
+				},
+				{
+					"slug": "jahr",
+					"label": "Jahr (z. B. 2025 oder seit 2021)",
+					"type": "string"
+				},
+				{
+					"slug": "ort",
+					"label": "Ort / Haus",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "farbe",
+					"label": "Farbe",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Blau",
+							"Orange",
+							"Magenta",
+							"Pink"
+						]
+					},
+					"defaultValue": "Blau"
+				},
+				{
+					"slug": "position",
+					"label": "Reihenfolge auf der Bühne (kleine Zahl = weiter vorn, leer = ganz vorn)",
+					"type": "integer"
+				},
+				{
+					"slug": "content",
+					"label": "Beschreibung (mit Absätzen, fett, kursiv und Links)",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "beschreibung",
+					"label": "Beschreibung ohne Formatierung (alt; erscheint nur, solange das Feld darüber leer ist)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "credits",
+					"label": "Credits (eine Zeile pro Eintrag)",
+					"type": "text"
+				},
+				{
+					"slug": "bilder",
+					"label": "Fotos",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 40,
+						"subFields": [
+							{
+								"slug": "bild",
+								"label": "Foto",
+								"type": "image",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "links",
+					"label": "Links",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 8,
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Beschriftung",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "url",
+								"label": "Adresse",
+								"type": "url",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "video",
+					"label": "Video (Link von Vimeo oder YouTube)",
+					"type": "url"
+				},
+				{
+					"slug": "video_nur_projekt",
+					"label": "Video nicht groß hinter der Bühne zeigen (es läuft dann nur in der Projektansicht bei den Fotos)",
+					"type": "boolean"
+				},
+				{
+					"slug": "video_datei",
+					"label": "Video-Datei für die Leinwand (Pfad oder Adresse einer mp4)",
+					"type": "string"
+				}
+			]
+		},
+		{
+			"slug": "seiten",
+			"label": "Seiten",
+			"labelSingular": "Seite",
+			"description": "Die Seiten About, Kontakt und Impressum. Jede nutzt nur einen Teil der Felder (siehe Beschriftung).",
+			"sortOrder": 2,
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
+			"urlPattern": "/{slug}",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Titel",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "bild",
+					"label": "Foto (About: links neben dem Text · Kontakt: neben E-Mail und Instagram)",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Text (About: neben dem Porträt · Kontakt: unter E-Mail und Instagram · Impressum: der ganze Text)",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "lebenslauf",
+					"label": "Vita (nur About; Tabelle: links das Jahr, rechts der Text; Tab in der letzten Zelle fügt eine Zeile an)",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "werke",
+					"label": "Work selection (nur About; das Jahr als Überschrift, darunter je Arbeit ein Absatz; ein fett oder kursiv gesetzter Titel eines Projekts verlinkt von selbst auf die Bühne)",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "grund_art",
+					"label": "Hintergrund der Seite: Art",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Farbe",
+							"Farbverlauf",
+							"Bild"
+						]
+					},
+					"defaultValue": "Farbe"
+				},
+				{
+					"slug": "grund",
+					"label": "Hintergrund der Seite: Farbe (leer = weiß)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "grund2",
+					"label": "Hintergrund der Seite: zweite Farbe für den Farbverlauf",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "grund_richtung",
+					"label": "Hintergrund der Seite: Richtung des Farbverlaufs",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Von oben nach unten",
+							"Von links nach rechts",
+							"Diagonal",
+							"Aus der Mitte"
+						]
+					}
+				},
+				{
+					"slug": "grund_bild",
+					"label": "Hintergrund der Seite: Bild (für die Art „Bild“)",
+					"type": "image"
+				},
+				{
+					"slug": "text_farbe",
+					"label": "Textfarbe (leer = schwarz, auf dunkler Hintergrundfarbe weiß; über einem Bild selbst wählen)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "text_groesse",
+					"label": "Textgröße",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Normal",
+							"Größer",
+							"Groß",
+							"Sehr groß"
+						]
+					},
+					"defaultValue": "Normal"
+				},
+				{
+					"slug": "titel_groesse",
+					"label": "Größe der Überschriften (kleine Zwischenüberschriften wachsen ein Stück mit)",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Wie der Text",
+							"Größer",
+							"Groß",
+							"Sehr groß"
+						]
+					},
+					"defaultValue": "Wie der Text"
+				}
+			]
+		},
+		{
+			"slug": "buehne",
+			"label": "Bühne",
+			"labelSingular": "Bühne",
+			"description": "Das Stellwerk für alle: Farben, Leinwand, Licht, Kulissen und Laufschrift der Drehbühne. Es zählt der Eintrag „Drehbühne\".",
+			"sortOrder": 4,
+			"supports": [],
+			"fields": [
+				{
+					"slug": "stellwerk",
+					"label": "Stellwerk auf der Bühne zeigen (nur für Admins: ein Panel zum Ausprobieren der Bühne, die Versuche bleiben im eigenen Browser)",
+					"type": "boolean"
+				},
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "start_projekt",
+					"label": "Startprojekt: dieses Projekt steht vorn, wenn die Website geöffnet wird (leer = das erste Projekt der ersten Kategorie)",
+					"type": "reference",
+					"validation": {
+						"targetCollection": "projekte",
+						"multiple": false
+					}
+				},
+				{
+					"slug": "ansicht",
+					"label": "Projektansicht: Aufbau",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Große Bilder untereinander, Text haftet seitlich",
+							"Jedes Bild in voller Spaltenbreite, Text haftet seitlich",
+							"Bildraster neben dem Text (ohne Scrollen)",
+							"Bildraster in voller Breite, Text darunter"
+						]
+					}
+				},
+				{
+					"slug": "leinwand",
+					"label": "Leinwand: Art",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Rundhorizont",
+							"Vollbild (ganze Seite)",
+							"Oberer Bildschirmteil",
+							"Rundum-Panorama",
+							"Bodenprojektion",
+							"Schwebende Leinwand",
+							"Keine Leinwand"
+						]
+					}
+				},
+				{
+					"slug": "leinwand_motiv",
+					"label": "Leinwand: Bild",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Projektmotiv (wechselt)",
+							"Matratze im Grün",
+							"Containerhof mit Kränen",
+							"Container in Reihe"
+						]
+					}
+				},
+				{
+					"slug": "leinwand_bild",
+					"label": "Leinwand: eigenes Bild (überstimmt die Auswahl darüber)",
+					"type": "image"
+				},
+				{
+					"slug": "leinwand_kategorien",
+					"label": "Leinwand: eigenes Bild je Kategorie (überstimmt beides darüber)",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 12,
+						"subFields": [
+							{
+								"slug": "kategorie",
+								"label": "Kategorie (Name wie unter „Kategorien“)",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "bild",
+								"label": "Bild",
+								"type": "image",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "leinwand_passung",
+					"label": "Leinwand: Motiv",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Ausschnitt, Maus führt",
+							"Ausschnitt, fest",
+							"Ganzes Bild",
+							"Ganzes Bild, Rand gefüllt",
+							"Gekachelt, gespiegelt",
+							"Gekachelt, gerade"
+						]
+					}
+				},
+				{
+					"slug": "leinwand_reihen",
+					"label": "Leinwand: Kachel-Reihen",
+					"type": "integer",
+					"validation": {
+						"min": 1,
+						"max": 4
+					}
+				},
+				{
+					"slug": "leinwand_hell",
+					"label": "Leinwand: Helligkeit",
+					"type": "number",
+					"validation": {
+						"min": 0.2,
+						"max": 3
+					}
+				},
+				{
+					"slug": "grund_art",
+					"label": "Hintergrund: Art",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Farbe",
+							"Farbverlauf",
+							"Bild"
+						]
+					}
+				},
+				{
+					"slug": "grund",
+					"label": "Hintergrund: Farbe (#rrggbb)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "grund2",
+					"label": "Hintergrund: zweite Farbe für den Farbverlauf (#rrggbb)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "grund_richtung",
+					"label": "Hintergrund: Richtung des Farbverlaufs",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Von oben nach unten",
+							"Von links nach rechts",
+							"Diagonal",
+							"Aus der Mitte"
+						]
+					}
+				},
+				{
+					"slug": "grund_projekt",
+					"label": "Hintergrund: Farbe der Projektansicht und des Anfangsbildschirms",
+					"type": "select",
+					"defaultValue": "Erste Farbe",
+					"validation": {
+						"options": [
+							"Erste Farbe",
+							"Zweite Farbe"
+						]
+					}
+				},
+				{
+					"slug": "grund_bild",
+					"label": "Hintergrund: Bild (für die Art „Bild“)",
+					"type": "image"
+				},
+				{
+					"slug": "text",
+					"label": "Farbe: Text (#rrggbb)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "scheibe",
+					"label": "Farbe: Scheibe (#rrggbb)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "licht",
+					"label": "Licht: Stimmung",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Verfolger (Maus)",
+							"Fokus aufs Hauptprojekt",
+							"Arbeitslicht",
+							"Gegenlicht",
+							"Farbwechsler (drei Farben)",
+							"Suchscheinwerfer"
+						]
+					}
+				},
+				{
+					"slug": "licht_staerke",
+					"label": "Licht: Stärke",
+					"type": "number",
+					"validation": {
+						"min": 0.2,
+						"max": 2.5
+					}
+				},
+				{
+					"slug": "schatten",
+					"label": "Licht: Schatten",
+					"type": "boolean"
+				},
+				{
+					"slug": "obj_aufstellung",
+					"label": "Kulissen: Aufstellung",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Frei gestellt",
+							"Hauptbild hinten, zwei kleine davor",
+							"Nebeneinander",
+							"Fächer",
+							"Treppe nach vorn"
+						]
+					}
+				},
+				{
+					"slug": "obj_anzahl",
+					"label": "Kulissen: Fotos pro Projekt auf der Scheibe",
+					"type": "integer",
+					"validation": {
+						"min": 1,
+						"max": 3
+					}
+				},
+				{
+					"slug": "obj_groesse",
+					"label": "Kulissen: Größe",
+					"type": "number",
+					"validation": {
+						"min": 0.4,
+						"max": 2.2
+					}
+				},
+				{
+					"slug": "obj_dicke",
+					"label": "Kulissen: Dicke der Blöcke",
+					"type": "number",
+					"validation": {
+						"min": 0.02,
+						"max": 3
+					}
+				},
+				{
+					"slug": "obj_radius",
+					"label": "Kulissen: Abstand zur Mitte",
+					"type": "number",
+					"validation": {
+						"min": 4,
+						"max": 12.6
+					}
+				},
+				{
+					"slug": "obj_streuung",
+					"label": "Kulissen: Streuung",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 3
+					}
+				},
+				{
+					"slug": "obj_verdrehung",
+					"label": "Kulissen: Verdrehung",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 8
+					}
+				},
+				{
+					"slug": "obj_neigung",
+					"label": "Kulissen: Neigung nach hinten",
+					"type": "number",
+					"validation": {
+						"min": -0.6,
+						"max": 0.6
+					}
+				},
+				{
+					"slug": "obj_schweben",
+					"label": "Kulissen: Schweben",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 5
+					}
+				},
+				{
+					"slug": "obj_atmen",
+					"label": "Kulissen: Atmen (auf und ab)",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				},
+				{
+					"slug": "obj_zur_kamera",
+					"label": "Kulissen: Blick zum Publikum",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				},
+				{
+					"slug": "obj_schwung",
+					"label": "Kulissen: Schwung beim Drehen",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1.5
+					}
+				},
+				{
+					"slug": "obj_stapel",
+					"label": "Kulissen: Stapeln zum Turm",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 1
+					}
+				},
+				{
+					"slug": "obj_rueckseite",
+					"label": "Kulissen: Rückseiten in Projektfarbe",
+					"type": "boolean"
+				},
+				{
+					"slug": "laufschrift",
+					"label": "Laufschrift: an",
+					"type": "boolean"
+				},
+				{
+					"slug": "lauf_schrift",
+					"label": "Laufschrift: Schrift",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Punktschrift 5×7",
+							"Kursiv",
+							"Gesperrt",
+							"Breit (jede zweite Diode)"
+						]
+					}
+				},
+				{
+					"slug": "lauf_farbe",
+					"label": "Laufschrift: Farbe (#rrggbb)",
+					"type": "string",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"widget": "farbwahl:farbe"
+				},
+				{
+					"slug": "lauf_text",
+					"label": "Laufschrift: Text (leer = Name der Kategorie)",
+					"type": "string"
+				},
+				{
+					"slug": "lauf_tempo",
+					"label": "Laufschrift: Tempo",
+					"type": "number",
+					"validation": {
+						"min": 0,
+						"max": 60
+					}
+				},
+				{
+					"slug": "lauf_zeilen",
+					"label": "Laufschrift: Dioden-Zeilen",
+					"type": "integer",
+					"validation": {
+						"min": 7,
+						"max": 21
+					}
+				},
+				{
+					"slug": "wende_tempo",
+					"label": "Bewegung: Wenden",
+					"type": "number",
+					"validation": {
+						"min": 1,
+						"max": 8
+					}
+				},
+				{
+					"slug": "zoom_dauer",
+					"label": "Bewegung: ins Projekt (Sekunden)",
+					"type": "number",
+					"validation": {
+						"min": 0.3,
+						"max": 2.5
+					}
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Kategorien",
+			"labelSingular": "Kategorie",
+			"hierarchical": true,
+			"collections": [
+				"projekte"
+			],
+			"terms": [
+				{
+					"slug": "buehne-kostuem",
+					"label": "Bühne und Kostüm"
+				},
+				{
+					"slug": "alles-moegliche",
+					"label": "Alles Mögliche"
+				}
+			]
+		}
+	],
+	"content": {
+		"projekte": [
+			{
+				"id": "love-western-2026",
+				"slug": "love-western-2026",
+				"status": "published",
+				"data": {
+					"title": "Love Western",
+					"rolle": "Kostüm",
+					"jahr": "2026",
+					"ort": "Theater Freiburg",
+					"farbe": "Blau",
+					"position": 10,
+					"beschreibung": "»Wanted: Wilder Westen trifft queere Liebe!« In einer dystopischen Zukunft erzählt das Stück von einem queeren Paar, dessen geplante Hochzeit durch das Verbot der gleichgeschlechtlichen Ehe in Ohio verhindert wird. Eine rebellische Neuerzählung amerikanischer Geschichte als queerer Western.",
+					"credits": "Regie und Text: Onur Karaoglu\nBühne: Doruk Çiftçi\nKostüme: Carolin Pflüger\nPremiere: 16.05.2026",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/love-western-1.jpg",
+									"alt": "Love Western — Foto 1",
+									"filename": "love-western-1.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/love-western-2.jpg",
+									"alt": "Love Western — Foto 2",
+									"filename": "love-western-2.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/love-western-3.jpg",
+									"alt": "Love Western — Foto 3",
+									"filename": "love-western-3.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/love-western-4.jpg",
+									"alt": "Love Western — Foto 4",
+									"filename": "love-western-4.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/love-western-5.jpg",
+									"alt": "Love Western — Foto 5",
+									"filename": "love-western-5.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/love-western-6.jpg",
+									"alt": "Love Western — Foto 6",
+									"filename": "love-western-6.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "reden-2026",
+				"slug": "reden-2026",
+				"status": "published",
+				"data": {
+					"title": "Vielleicht können wir mal miteinander reden",
+					"rolle": "Kostüm und Bühne",
+					"jahr": "2026",
+					"ort": "Theater für Niedersachsen",
+					"farbe": "Blau",
+					"position": 20,
+					"beschreibung": "Eine Versuchsanordnung. Text, Schauspiel, Tanz, Ausstattung, Licht und Musik sind nicht aufeinander abgestimmt. Die Positionen gehen improvisiert und reagierend in ein Gespräch auf Augenhöhe — ein Gespräch, an dem auch das Publikum teilnimmt.",
+					"credits": "Konzept: Alexander Hanauer\nBühne und Kostüm: Carolin Pflüger\nPremiere: 07.05.2026",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-01.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 1",
+									"filename": "reden-2026-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-02.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 2",
+									"filename": "reden-2026-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-03.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 3",
+									"filename": "reden-2026-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-04.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 4",
+									"filename": "reden-2026-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-05.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 5",
+									"filename": "reden-2026-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-06.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 6",
+									"filename": "reden-2026-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-07.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 7",
+									"filename": "reden-2026-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-08.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 8",
+									"filename": "reden-2026-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-09.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 9",
+									"filename": "reden-2026-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-10.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 10",
+									"filename": "reden-2026-10.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-11.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 11",
+									"filename": "reden-2026-11.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-12.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 12",
+									"filename": "reden-2026-12.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-13.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 13",
+									"filename": "reden-2026-13.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-14.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 14",
+									"filename": "reden-2026-14.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-15.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 15",
+									"filename": "reden-2026-15.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-16.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 16",
+									"filename": "reden-2026-16.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-17.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 17",
+									"filename": "reden-2026-17.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-18.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 18",
+									"filename": "reden-2026-18.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-19.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 19",
+									"filename": "reden-2026-19.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/reden-2026/reden-2026-20.jpg",
+									"alt": "Vielleicht können wir mal miteinander reden — Foto 20",
+									"filename": "reden-2026-20.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "lost-2025",
+				"slug": "lost-2025",
+				"status": "published",
+				"data": {
+					"title": "LOST",
+					"rolle": "Bühne",
+					"jahr": "2025",
+					"ort": "Staatstheater Braunschweig",
+					"farbe": "Orange",
+					"position": 30,
+					"beschreibung": "In »LOST« forschen wir nach den körperlichen Reaktionen der allgegenwärtigen paralysierenden Überforderung. Zwischen Ekstase und Erschöpfung, Fluktuation, Stagnation und Stillstand glauben wir fest daran, uns gemeinsam aus der Erstarrung zu lösen. Tanzperformance beim tanzstark! Festival.",
+					"credits": "Konzept: Milena Kaltenbach, Wilma Schapp\nBühne: Carolin Pflüger\nKostüm und Sound: Iggi Bühler\nPremiere: 27.06.2025",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-01.jpg",
+									"alt": "LOST — Foto 1",
+									"filename": "lost-2025-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-02.jpg",
+									"alt": "LOST — Foto 2",
+									"filename": "lost-2025-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-03.jpg",
+									"alt": "LOST — Foto 3",
+									"filename": "lost-2025-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-04.jpg",
+									"alt": "LOST — Foto 4",
+									"filename": "lost-2025-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-05.jpg",
+									"alt": "LOST — Foto 5",
+									"filename": "lost-2025-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-06.jpg",
+									"alt": "LOST — Foto 6",
+									"filename": "lost-2025-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-07.jpg",
+									"alt": "LOST — Foto 7",
+									"filename": "lost-2025-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-08.jpg",
+									"alt": "LOST — Foto 8",
+									"filename": "lost-2025-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-09.jpg",
+									"alt": "LOST — Foto 9",
+									"filename": "lost-2025-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/lost-2025/lost-2025-10.jpg",
+									"alt": "LOST — Foto 10",
+									"filename": "lost-2025-10.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "ein-stueck-vom-mond-2025",
+				"slug": "ein-stueck-vom-mond-2025",
+				"status": "published",
+				"data": {
+					"title": "Ein Stück vom Mond",
+					"rolle": "Bühne und Kostüm",
+					"jahr": "2025",
+					"ort": "Das Weite Theater Berlin",
+					"farbe": "Blau",
+					"position": 40,
+					"beschreibung": "Kindertheater ab 4 Jahren. Bei dem Versuch, einen neuen Stern zu erschaffen, stellen die beiden Weltenbauer*innen so Einiges her, nur keinen strahlenden Himmelskörper. Von der Erkenntnis, dass Scheitern auch Schönheit hervorbringen kann. Mit Rauch, Licht und ein bisschen Magie.",
+					"credits": "Regie: Karoline Hoffmann\nBühne und Kostüme: Carolin Pflüger\nMusik: Niklas Kraft\nPremiere: 06.04.2025",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-01.jpg",
+									"alt": "Ein Stück vom Mond — Foto 1",
+									"filename": "ein-stueck-vom-mond-2025-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-02.jpg",
+									"alt": "Ein Stück vom Mond — Foto 2",
+									"filename": "ein-stueck-vom-mond-2025-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-03.jpg",
+									"alt": "Ein Stück vom Mond — Foto 3",
+									"filename": "ein-stueck-vom-mond-2025-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-04.jpg",
+									"alt": "Ein Stück vom Mond — Foto 4",
+									"filename": "ein-stueck-vom-mond-2025-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-05.jpg",
+									"alt": "Ein Stück vom Mond — Foto 5",
+									"filename": "ein-stueck-vom-mond-2025-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-06.jpg",
+									"alt": "Ein Stück vom Mond — Foto 6",
+									"filename": "ein-stueck-vom-mond-2025-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-07.jpg",
+									"alt": "Ein Stück vom Mond — Foto 7",
+									"filename": "ein-stueck-vom-mond-2025-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-08.jpg",
+									"alt": "Ein Stück vom Mond — Foto 8",
+									"filename": "ein-stueck-vom-mond-2025-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-09.jpg",
+									"alt": "Ein Stück vom Mond — Foto 9",
+									"filename": "ein-stueck-vom-mond-2025-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-10.jpg",
+									"alt": "Ein Stück vom Mond — Foto 10",
+									"filename": "ein-stueck-vom-mond-2025-10.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/ein-stueck-vom-mond-2025/ein-stueck-vom-mond-2025-11.jpg",
+									"alt": "Ein Stück vom Mond — Foto 11",
+									"filename": "ein-stueck-vom-mond-2025-11.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "draussen-feiern-2025",
+				"slug": "draussen-feiern-2025",
+				"status": "published",
+				"data": {
+					"title": "Draußen feiern die Leute",
+					"rolle": "Bühne und Kostüm",
+					"jahr": "2025",
+					"ort": "Theater Bremen",
+					"farbe": "Pink",
+					"position": 50,
+					"beschreibung": "Uraufführung nach dem Roman von Sven Pfizenmaier. In einem Dorf in Niedersachsen verschwinden junge Menschen. Die inneren Konflikte des Coming-of-Age, der Wunsch nach Zugehörigkeit sowie die Suche nach Glück werden in einer fantastisch-komischen Formsprache nach außen getragen.",
+					"credits": "Regie: Viktor Lamert\nBühne und Kostüme: Carolin Pflüger\nPremiere: 23.01.2025",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/draussen-feiern-2025/draussen-feiern-2025-01.jpg",
+									"alt": "Draußen feiern die Leute — Foto 1",
+									"filename": "draussen-feiern-2025-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/draussen-feiern-2025/draussen-feiern-2025-02.jpg",
+									"alt": "Draußen feiern die Leute — Foto 2",
+									"filename": "draussen-feiern-2025-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/draussen-feiern-2025/draussen-feiern-2025-03.jpg",
+									"alt": "Draußen feiern die Leute — Foto 3",
+									"filename": "draussen-feiern-2025-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/draussen-feiern-2025/draussen-feiern-2025-04.jpg",
+									"alt": "Draußen feiern die Leute — Foto 4",
+									"filename": "draussen-feiern-2025-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/draussen-feiern-2025/draussen-feiern-2025-05.jpg",
+									"alt": "Draußen feiern die Leute — Foto 5",
+									"filename": "draussen-feiern-2025-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/draussen-feiern-2025/draussen-feiern-2025-06.jpg",
+									"alt": "Draußen feiern die Leute — Foto 6",
+									"filename": "draussen-feiern-2025-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/draussen-feiern-2025/draussen-feiern-2025-07.jpg",
+									"alt": "Draußen feiern die Leute — Foto 7",
+									"filename": "draussen-feiern-2025-07.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "spuren-2024",
+				"slug": "spuren-2024",
+				"status": "published",
+				"data": {
+					"title": "Spuren",
+					"rolle": "Kostüm",
+					"jahr": "2024",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Orange",
+					"position": 60,
+					"beschreibung": "»If the past gets twisted all the time, what’s the base for research?« Leon Pfannenmüller und Maxim Mamochkin schlüpfen versuchsweise in die Figuren ihrer Großmütter. Sie streiten, tanzen und singen — was versperrt den Blick in die Vergangenheit?",
+					"credits": "Konzept und Regie: Leon Pfannenmüller\nKostüm: Carolin Pflüger\nPremiere: 04.05.2024",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/spuren-2024/spuren-2024-01.jpg",
+									"alt": "Spuren — Foto 1",
+									"filename": "spuren-2024-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/spuren-2024/spuren-2024-02.jpg",
+									"alt": "Spuren — Foto 2",
+									"filename": "spuren-2024-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/spuren-2024/spuren-2024-03.jpg",
+									"alt": "Spuren — Foto 3",
+									"filename": "spuren-2024-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/spuren-2024/spuren-2024-04.jpg",
+									"alt": "Spuren — Foto 4",
+									"filename": "spuren-2024-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/spuren-2024/spuren-2024-05.jpg",
+									"alt": "Spuren — Foto 5",
+									"filename": "spuren-2024-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/spuren-2024/spuren-2024-06.jpg",
+									"alt": "Spuren — Foto 6",
+									"filename": "spuren-2024-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/spuren-2024/spuren-2024-07.jpg",
+									"alt": "Spuren — Foto 7",
+									"filename": "spuren-2024-07.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "blut-2024",
+				"slug": "blut-2024",
+				"status": "published",
+				"data": {
+					"title": "Blut",
+					"rolle": "Kostüm",
+					"jahr": "2024",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Magenta",
+					"position": 65,
+					"credits": "Regie: Leon Pfannenmüller\nKostüm: Carolin Pflüger",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/blut-2024/blut-2024-01.jpg",
+									"alt": "Blut — Foto 1",
+									"filename": "blut-2024-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/blut-2024/blut-2024-02.jpg",
+									"alt": "Blut — Foto 2",
+									"filename": "blut-2024-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/blut-2024/blut-2024-03.jpg",
+									"alt": "Blut — Foto 3",
+									"filename": "blut-2024-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/blut-2024/blut-2024-04.jpg",
+									"alt": "Blut — Foto 4",
+									"filename": "blut-2024-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/blut-2024/blut-2024-05.jpg",
+									"alt": "Blut — Foto 5",
+									"filename": "blut-2024-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/blut-2024/blut-2024-06.jpg",
+									"alt": "Blut — Foto 6",
+									"filename": "blut-2024-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/blut-2024/blut-2024-07.jpg",
+									"alt": "Blut — Foto 7",
+									"filename": "blut-2024-07.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "amygdala-2024",
+				"slug": "amygdala-2024",
+				"status": "published",
+				"data": {
+					"title": "Die Entführung der Amygdala",
+					"rolle": "Bühne und Kostüm",
+					"jahr": "2024",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Orange",
+					"position": 70,
+					"beschreibung": "Eine Frau begeht einen Tabubruch: Nach einem Unfall und einer scheinbaren Amnesie entscheidet sie sich für eine neue Identität. Jenseits ihrer Rolle als Mutter und Ehefrau sucht sie nach einem neuen Platz — vielleicht in einem anderen Universum. Eingeladen zum Heidelberger Stückemarkt 2025.",
+					"credits": "Von und mit: Pina Bergemann\nBühne und Kostüm: Carolin Pflüger\nPremiere: 19.01.2024",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-01.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 1",
+									"filename": "amygdala-2024-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-02.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 2",
+									"filename": "amygdala-2024-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-03.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 3",
+									"filename": "amygdala-2024-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-04.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 4",
+									"filename": "amygdala-2024-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-05.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 5",
+									"filename": "amygdala-2024-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-06.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 6",
+									"filename": "amygdala-2024-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-07.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 7",
+									"filename": "amygdala-2024-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-08.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 8",
+									"filename": "amygdala-2024-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-09.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 9",
+									"filename": "amygdala-2024-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/amygdala-2024/amygdala-2024-10.jpg",
+									"alt": "Die Entführung der Amygdala — Foto 10",
+									"filename": "amygdala-2024-10.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "bitte-auto-komm-2024",
+				"slug": "bitte-auto-komm-2024",
+				"status": "published",
+				"data": {
+					"title": "Bitte! Auto! Komm!",
+					"rolle": "Bühne, Kostüm, Licht",
+					"jahr": "2024",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Magenta",
+					"position": 80,
+					"beschreibung": "Die vier Bewohner*innen einer WG in einem Haus in einer Straßenkurve haben die Wahrscheinlichkeit, dass ein Auto in ihr Zuhause fahren wird, gut berechnet. Also bleibt ihnen wohl nichts anderes übrig, als darauf zu warten. Warum kam ihnen nicht die Idee, nicht zu warten?",
+					"credits": "Regie: Nanine Maria Kok\nBühne, Kostüm, Licht: Carolin Pflüger\nPremiere: 05.04.2024",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-01.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 1",
+									"filename": "bitte-auto-komm-2024-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-02.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 2",
+									"filename": "bitte-auto-komm-2024-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-03.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 3",
+									"filename": "bitte-auto-komm-2024-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-04.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 4",
+									"filename": "bitte-auto-komm-2024-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-05.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 5",
+									"filename": "bitte-auto-komm-2024-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-06.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 6",
+									"filename": "bitte-auto-komm-2024-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-07.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 7",
+									"filename": "bitte-auto-komm-2024-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-08.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 8",
+									"filename": "bitte-auto-komm-2024-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-09.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 9",
+									"filename": "bitte-auto-komm-2024-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/bitte-auto-komm-2024/bitte-auto-komm-2024-10.jpg",
+									"alt": "Bitte! Auto! Komm! — Foto 10",
+									"filename": "bitte-auto-komm-2024-10.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "hundekot-attacke-2023",
+				"slug": "hundekot-attacke-2023",
+				"status": "published",
+				"data": {
+					"title": "Die Hundekot-Attacke",
+					"rolle": "Kostüm",
+					"jahr": "2023",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Magenta",
+					"position": 90,
+					"beschreibung": "Eine Vorstellung über Finsternis, Schönheit und Vergebung, basierend auf einer wahren Begebenheit. Eine Koproduktion mit Wunderbaum. Eingeladen zum Berliner Theatertreffen 2024 und zum Heidelberger Stückemarkt 2024.",
+					"credits": "Regie, Text: Walter Bart (Wunderbaum)\nKostüm: Carolin Pflüger\nPremiere: 28.10.2023",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-01.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 1",
+									"filename": "hundekot-attacke-2023-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-02.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 2",
+									"filename": "hundekot-attacke-2023-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-03.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 3",
+									"filename": "hundekot-attacke-2023-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-04.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 4",
+									"filename": "hundekot-attacke-2023-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-05.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 5",
+									"filename": "hundekot-attacke-2023-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-06.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 6",
+									"filename": "hundekot-attacke-2023-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-07.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 7",
+									"filename": "hundekot-attacke-2023-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-08.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 8",
+									"filename": "hundekot-attacke-2023-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-09.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 9",
+									"filename": "hundekot-attacke-2023-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/hundekot-attacke-2023/hundekot-attacke-2023-10.jpg",
+									"alt": "Die Hundekot-Attacke — Foto 10",
+									"filename": "hundekot-attacke-2023-10.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "vom-dorf-2023",
+				"slug": "vom-dorf-2023",
+				"status": "published",
+				"data": {
+					"title": "Vom Dorf",
+					"rolle": "Kostüm",
+					"jahr": "2023",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Orange",
+					"position": 95,
+					"credits": "Regie: Lizzy Timmers\nKostüm: Carolin Pflüger",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-01.jpg",
+									"alt": "Vom Dorf — Foto 1",
+									"filename": "vom-dorf-2023-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-02.jpg",
+									"alt": "Vom Dorf — Foto 2",
+									"filename": "vom-dorf-2023-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-03.jpg",
+									"alt": "Vom Dorf — Foto 3",
+									"filename": "vom-dorf-2023-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-04.jpg",
+									"alt": "Vom Dorf — Foto 4",
+									"filename": "vom-dorf-2023-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-05.jpg",
+									"alt": "Vom Dorf — Foto 5",
+									"filename": "vom-dorf-2023-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-06.jpg",
+									"alt": "Vom Dorf — Foto 6",
+									"filename": "vom-dorf-2023-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-07.jpg",
+									"alt": "Vom Dorf — Foto 7",
+									"filename": "vom-dorf-2023-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-08.jpg",
+									"alt": "Vom Dorf — Foto 8",
+									"filename": "vom-dorf-2023-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-09.jpg",
+									"alt": "Vom Dorf — Foto 9",
+									"filename": "vom-dorf-2023-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/vom-dorf-2023/vom-dorf-2023-10.jpg",
+									"alt": "Vom Dorf — Foto 10",
+									"filename": "vom-dorf-2023-10.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "on-repeat-2023",
+				"slug": "on-repeat-2023",
+				"status": "published",
+				"data": {
+					"title": "On Repeat",
+					"rolle": "Kostüm",
+					"jahr": "2023",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Blau",
+					"position": 100,
+					"beschreibung": "»Das hat mir gerade noch gefehlt… Immer, wenn ich einen Stein umdrehe, sehe ich mein eigenes Gesicht.« Stückentwicklung am Theaterhaus Jena, eine Koproduktion mit dem Theater Rotterdam.",
+					"credits": "Regie: Zarah Bracht\nKostüme: Carolin Pflüger\nPremiere: 22.04.2023",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-01.jpg",
+									"alt": "On Repeat — Foto 1",
+									"filename": "on-repeat-2023-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-02.jpg",
+									"alt": "On Repeat — Foto 2",
+									"filename": "on-repeat-2023-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-03.jpg",
+									"alt": "On Repeat — Foto 3",
+									"filename": "on-repeat-2023-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-04.jpg",
+									"alt": "On Repeat — Foto 4",
+									"filename": "on-repeat-2023-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-05.jpg",
+									"alt": "On Repeat — Foto 5",
+									"filename": "on-repeat-2023-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-06.jpg",
+									"alt": "On Repeat — Foto 6",
+									"filename": "on-repeat-2023-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-07.jpg",
+									"alt": "On Repeat — Foto 7",
+									"filename": "on-repeat-2023-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-08.jpg",
+									"alt": "On Repeat — Foto 8",
+									"filename": "on-repeat-2023-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-09.jpg",
+									"alt": "On Repeat — Foto 9",
+									"filename": "on-repeat-2023-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-10.jpg",
+									"alt": "On Repeat — Foto 10",
+									"filename": "on-repeat-2023-10.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-11.jpg",
+									"alt": "On Repeat — Foto 11",
+									"filename": "on-repeat-2023-11.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-12.jpg",
+									"alt": "On Repeat — Foto 12",
+									"filename": "on-repeat-2023-12.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-13.jpg",
+									"alt": "On Repeat — Foto 13",
+									"filename": "on-repeat-2023-13.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-14.jpg",
+									"alt": "On Repeat — Foto 14",
+									"filename": "on-repeat-2023-14.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-15.jpg",
+									"alt": "On Repeat — Foto 15",
+									"filename": "on-repeat-2023-15.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/on-repeat-2023/on-repeat-2023-16.jpg",
+									"alt": "On Repeat — Foto 16",
+									"filename": "on-repeat-2023-16.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "knast-2023",
+				"slug": "knast-2023",
+				"status": "published",
+				"data": {
+					"title": "Knast",
+					"rolle": "Kostüm",
+					"jahr": "2023",
+					"ort": "Theaterhaus Jena",
+					"farbe": "Blau",
+					"position": 110,
+					"beschreibung": "Für die Stückentwicklung »Knast« spielen die Spieler*innen des Theaterhaus Jena die Theatergruppe der JVA Hohenleuben unter dem Coaching der Theatergruppe JVA Hohenleuben.",
+					"credits": "Konzept und Regie: Leon Pfannenmüller\nKostüm: Carolin Pflüger\nPremiere: 03.03.2023",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-01.jpg",
+									"alt": "Knast — Foto 1",
+									"filename": "knast-2023-01.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-02.jpg",
+									"alt": "Knast — Foto 2",
+									"filename": "knast-2023-02.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-03.jpg",
+									"alt": "Knast — Foto 3",
+									"filename": "knast-2023-03.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-04.jpg",
+									"alt": "Knast — Foto 4",
+									"filename": "knast-2023-04.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-05.jpg",
+									"alt": "Knast — Foto 5",
+									"filename": "knast-2023-05.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-06.jpg",
+									"alt": "Knast — Foto 6",
+									"filename": "knast-2023-06.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-07.jpg",
+									"alt": "Knast — Foto 7",
+									"filename": "knast-2023-07.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-08.jpg",
+									"alt": "Knast — Foto 8",
+									"filename": "knast-2023-08.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-09.jpg",
+									"alt": "Knast — Foto 9",
+									"filename": "knast-2023-09.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/d2ad8d2663f233ef669afb50306498d6917ae850/seed/fotos/knast-2023/knast-2023-10.jpg",
+									"alt": "Knast — Foto 10",
+									"filename": "knast-2023-10.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"buehne-kostuem"
+					]
+				}
+			},
+			{
+				"id": "um-ordnen-2021",
+				"slug": "um-ordnen-2021",
+				"status": "published",
+				"data": {
+					"title": "UM/ORDNEN",
+					"rolle": "Intervention",
+					"jahr": "seit 2021",
+					"ort": "urbaner Raum, Berlin",
+					"farbe": "Orange",
+					"position": 120,
+					"beschreibung": "Berlin ist voll mit Dingen. Oder ist es voll mit Müll? Was einmal wertvoll war, wird plötzlich zum Abfall — weggeworfen, vergessen, liegen gelassen. Wir steigen ein, mitten in den Verfall. Dokumentieren. Sortieren. Spielen. Wir ordnen die Unordnung. Oder wir ordnen die Unordnung um.",
+					"credits": "strolling_____ (Lara Scheuermann und Carolin Pflüger)",
+					"links": [
+						{
+							"label": "strolling.de",
+							"url": "https://strolling.de/um-ordnung/"
+						},
+						{
+							"label": "instagram",
+							"url": "https://www.instagram.com/strolling_____"
+						}
+					],
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/um-ordnen-1.jpg",
+									"alt": "UM/ORDNEN — Foto 1",
+									"filename": "um-ordnen-1.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/um-ordnen-2.jpg",
+									"alt": "UM/ORDNEN — Foto 2",
+									"filename": "um-ordnen-2.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/um-ordnen-3.jpg",
+									"alt": "UM/ORDNEN — Foto 3",
+									"filename": "um-ordnen-3.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/um-ordnen-4.jpg",
+									"alt": "UM/ORDNEN — Foto 4",
+									"filename": "um-ordnen-4.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"alles-moegliche"
+					]
+				}
+			},
+			{
+				"id": "heavy-matters-2026",
+				"slug": "heavy-matters-2026",
+				"status": "published",
+				"data": {
+					"title": "Heavy Matters",
+					"rolle": "walk in progress",
+					"jahr": "2026",
+					"ort": "performativer Müllwalk",
+					"farbe": "Magenta",
+					"position": 130,
+					"beschreibung": "Ein performativer Walk im öffentlichen Raum, der sich mit Müll, körperlicher Arbeit und geschlechtlich codierten Zuschreibungen von Gewicht, Wert und Sichtbarkeit auseinandersetzt. Wer trägt was — und unter welchen Bedingungen? Der Weg zur Entsorgungsstelle wird zur Choreografie.",
+					"credits": "Konzept und Performance: Carolin Pflüger",
+					"links": [
+						{
+							"label": "Video",
+							"url": "https://vimeo.com/1190920248"
+						}
+					],
+					"video": "https://player.vimeo.com/video/1190920248",
+					"video_datei": "/videos/heavy-matters.mp4",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/heavy-matters-1.jpg",
+									"alt": "Heavy Matters — Foto 1",
+									"filename": "heavy-matters-1.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/heavy-matters-2.jpg",
+									"alt": "Heavy Matters — Foto 2",
+									"filename": "heavy-matters-2.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/heavy-matters-3.jpg",
+									"alt": "Heavy Matters — Foto 3",
+									"filename": "heavy-matters-3.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"alles-moegliche"
+					]
+				}
+			},
+			{
+				"id": "parachutes-2021",
+				"slug": "parachutes-2021",
+				"status": "published",
+				"data": {
+					"title": "parachute(s)",
+					"rolle": "Installation",
+					"jahr": "2021",
+					"ort": "48 Stunden Neukölln",
+					"farbe": "Pink",
+					"position": 140,
+					"beschreibung": "Eine multimediale, interdisziplinäre und digitale Ausstellung zum Thema Luft, deren Werke mit Hilfe von Fallschirmen im Stadtraum sichtbar und aufrufbar gemacht werden. QUO möchte eine Brücke zwischen Luft und Erde, Vergangenheit und Zukunft, Digital- und Stadtraum schaffen.",
+					"credits": "Künstlerinnenkollektiv QUO\npartizipative Installation",
+					"bilder": [
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/parachutes-1.jpg",
+									"alt": "parachute(s) — Foto 1",
+									"filename": "parachutes-1.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/parachutes-2.jpg",
+									"alt": "parachute(s) — Foto 2",
+									"filename": "parachutes-2.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/parachutes-3.jpg",
+									"alt": "parachute(s) — Foto 3",
+									"filename": "parachutes-3.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/parachutes-4.jpg",
+									"alt": "parachute(s) — Foto 4",
+									"filename": "parachutes-4.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/parachutes-5.jpg",
+									"alt": "parachute(s) — Foto 5",
+									"filename": "parachutes-5.jpg"
+								}
+							}
+						},
+						{
+							"bild": {
+								"$media": {
+									"url": "https://raw.githubusercontent.com/niklasp/caro-portfolio/c0ccba2f2de4e4fd75981860de28ee7af23d3c8f/public/images/parachutes-6.jpg",
+									"alt": "parachute(s) — Foto 6",
+									"filename": "parachutes-6.jpg"
+								}
+							}
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"alles-moegliche"
+					]
+				}
+			}
+		],
+		"seiten": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [],
+					"lebenslauf": [
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "freischaffende Bühnen und Kostümbildnerin für Theater, Tanz und Film",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "table",
+							"_key": "t2",
+							"rows": [
+								{
+									"_type": "tableRow",
+									"_key": "r3",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c4",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s5",
+													"text": "2022-2024",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c6",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s7",
+													"text": "Assistentin Bühne und Kostüm am Theaterhaus Jena",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "r8",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c9",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s10",
+													"text": "2022",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c11",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s12",
+													"text": "Gastassistentin Bühne am Theaterhaus Bremen",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "r13",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c14",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s15",
+													"text": "2020-2022",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c16",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s17",
+													"text": "Master of Arts Bühnenbild/Szenischer Raum (TU Berlin)",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "r18",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c19",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s20",
+													"text": "2017-2022",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c21",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s22",
+													"text": "Kunstlehrerin an Sonderschule Berlin",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "r23",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c24",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s25",
+													"text": "2017",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c26",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s27",
+													"text": "Mitbegründerin des Künstlerinnenkollektivs QUO",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "r28",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c29",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s30",
+													"text": "2014-2017",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c31",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s32",
+													"text": "Master of Education, Bildende Kunst (UdK Berlin), Sonderpädagogik (HU Berlin)",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "r33",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c34",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s35",
+													"text": "2014",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c36",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s37",
+													"text": "Auslandsstipendium an der Accademia di Belle Arti di Roma (Rom, Italien)",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								},
+								{
+									"_type": "tableRow",
+									"_key": "r38",
+									"cells": [
+										{
+											"_type": "tableCell",
+											"_key": "c39",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s40",
+													"text": "2011-2014",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										},
+										{
+											"_type": "tableCell",
+											"_key": "c41",
+											"content": [
+												{
+													"_type": "span",
+													"_key": "s42",
+													"text": "Bachelor of Arts Kunst und Sonderpädagogik/Inklusion (Uni Leipzig)",
+													"marks": []
+												}
+											],
+											"isHeader": false
+										}
+									]
+								}
+							]
+						}
+					],
+					"werke": [
+						{
+							"_type": "block",
+							"_key": "b44",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s43",
+									"text": "2026",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b47",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s45",
+									"text": "Requisite. ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s46",
+									"text": "Britta Schlag. Film. Regie: Luis Schubert.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b51",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s48",
+									"text": "Kostüme: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s49",
+									"text": "Love Western.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s50",
+									"text": " Theater Freiburg. Regie: Onur Karaoglu",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b55",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s52",
+									"text": "Installation: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s53",
+									"text": "Metamorphosen des Abfalls.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s54",
+									"text": " Boss Bitch Baby — Projektraum Galerie M, Berlin. Zusammen mit Henriette Hufgard",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b59",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s56",
+									"text": "Kostüm und Bühne: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s57",
+									"text": "Vielleicht können wir mal miteinander reden.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s58",
+									"text": " Theater für Niedersachsen.Regie: Alexander Hanauer",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b61",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s60",
+									"text": "2025",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b65",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s62",
+									"text": "Künstlerische Mitarbeit Kostüm und Bühne: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s63",
+									"text": "Zeitstillstand.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s64",
+									"text": " Theater am Kirchplatz Liechtenstein. Regie: Katrin Hilde",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b67",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s66",
+									"text": "Arbeits- und Recherchestipendium des Berliner Senats: Arbeitstitel „Transforming trash“",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b71",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s68",
+									"text": "Bühne: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s69",
+									"text": "LOST.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s70",
+									"text": " Tanzperformance beim tanzstark! Festival Staatstheater Braunschweig. Regie/Choreografie: Milena Kaltenbach, Wilma Schapp",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b75",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s72",
+									"text": "Installation: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s73",
+									"text": "All About that Waste.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s74",
+									"text": " 48 Stunden Neukölln. Zusammen mit Lara Scheuermann und Henriette Hufgard",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b79",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s76",
+									"text": "Bühne und Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s77",
+									"text": "Ein Stück vom Mond.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s78",
+									"text": " Das Weite Theater für Puppen und Menschen Berlin. Regie: Karoline Hoffmann",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b83",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s80",
+									"text": "Bühne und Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s81",
+									"text": "Draußen feiern die Leute.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s82",
+									"text": " Theater Bremen. Regie: Viktor Lamert",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b85",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s84",
+									"text": "2024",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b88",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s86",
+									"text": "Ausstattungsassistenz: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s87",
+									"text": "Carol. Shakespeare in Jena. Theaterhaus Jena. Regie: Lizzy Timmers. Bühne: Maartin van Otterdijk, Kostüm: Bettina Kirmair",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b92",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s89",
+									"text": "Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s90",
+									"text": "Spuren.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s91",
+									"text": " Theaterhaus Jena. Regie: Leon Pfannenmüller",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b96",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s93",
+									"text": "Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s94",
+									"text": "Blut.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s95",
+									"text": " Theaterhaus Jena. Regie: Leon Pfannenmüller",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b100",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s97",
+									"text": "Bühne, Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s98",
+									"text": "Bitte! Auto! Komm!.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s99",
+									"text": " Theaterhaus Jena. Regie: Nanine Maria Kok",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b104",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s101",
+									"text": "Bühne und Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s102",
+									"text": "Die Entführung der Amygdala.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s103",
+									"text": " Theaterhaus Jena. Regie: Babett Grube/Pina Bergemann. Einladung zum Heidelberger Stückemarkt 2025.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b106",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s105",
+									"text": "2023",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b110",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s107",
+									"text": "Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s108",
+									"text": "Die Hundekot-Attacke.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s109",
+									"text": " Theaterhaus Jena. Regie: Walter Bart (Wunderbaum). Eingeladen zum Berliner Theatertreffen 2024 und zum Heidelberger Stückemarkt 2024",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b114",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s111",
+									"text": "Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s112",
+									"text": "Vom Dorf.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s113",
+									"text": " Theaterhaus Jena. Regie: Lizzy Timmers",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b118",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s115",
+									"text": "Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s116",
+									"text": "On Repeat.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s117",
+									"text": " Theaterhaus Jena. Regie: Zarah Bracht",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b122",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s119",
+									"text": "Installation: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s120",
+									"text": "ein Traumspiel.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s121",
+									"text": " Localize Potsdam / TU Berlin, fix-o-tec. strolling_____",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b126",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s123",
+									"text": "Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s124",
+									"text": "Knast.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s125",
+									"text": " Theaterhaus Jena. Regie: Leon Pfannenmüller",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b128",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s127",
+									"text": "2022",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b131",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s129",
+									"text": "Ausstattungsassistenz: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s130",
+									"text": "Bär im Boot. Theaterhaus Jena. Regie: Kerstin Lehnhart. Bühne: Maarten van Otterdijk. Kostüm: Mirella Oestreicher.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b134",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s132",
+									"text": "Ausstattungsassistenz: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s133",
+									"text": "Leben und Schicksal. Theater Bremen. Regie: Armin Petras. Bühne: Peta Schickart.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b138",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s135",
+									"text": "Kostüm: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s136",
+									"text": "Vic.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s137",
+									"text": " Kurzfilm.Regie: Luis Schubert",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b142",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s139",
+									"text": "Partizipative Installation: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s140",
+									"text": "parachute(s).",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s141",
+									"text": " signals 48 Stunden Neukölln, Berlin. quo",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b146",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s143",
+									"text": "Ausstellungskonzeption: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s144",
+									"text": "Experimente. Weil wir* euch** feiern***.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s145",
+									"text": " Galerie Grolman, Berlin",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b148",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s147",
+									"text": "2021",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b152",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s149",
+									"text": "Installation: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s150",
+									"text": "QUO-Gallery II.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s151",
+									"text": " Rundgang UdK, Berlin.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b156",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s153",
+									"text": "Bühne: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s154",
+									"text": "Alcin*a.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s155",
+									"text": " Ensemble Utopera, Berlin. Regie: Teresa Reiber",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b158",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s157",
+									"text": "2019",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b162",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s159",
+									"text": "Installation: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "s160",
+									"text": "QUO-Gallery / QUO II.",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "s161",
+									"text": " 48h Neukölln / Plattenvereinigung Tempelhofer Feld.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "kontakt",
+				"slug": "kontakt",
+				"status": "published",
+				"data": {
+					"title": "Kontakt"
+				}
+			},
+			{
+				"id": "impressum",
+				"slug": "impressum",
+				"status": "published",
+				"data": {
+					"title": "Impressum",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "im2",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im1",
+									"text": "Angaben gemäß § 5 DDG",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im3",
+									"text": "Carolin Pflüger",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im5",
+									"text": "Utrechter Str. 48, 13347 Berlin",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im10",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "im8",
+									"href": "mailto:capflueger@googlemail.com"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im7",
+									"text": "E-Mail: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "im9",
+									"text": "capflueger@googlemail.com",
+									"marks": [
+										"im8"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im12",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im11",
+									"text": "Telefon: +49 162 330 8594",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im14",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im13",
+									"text": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im16",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im15",
+									"text": "Carolin Pflüger, Anschrift wie oben",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "imh1",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "imh1s",
+									"text": "Haftung für Inhalte",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "imh2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "imh2s",
+									"text": "Die Inhalte dieser Website sind mit Sorgfalt erstellt. Für ihre Richtigkeit, Vollständigkeit und Aktualität übernehme ich jedoch keine Gewähr. Für eigene Inhalte bin ich nach den allgemeinen Gesetzen verantwortlich; fremde Informationen, die ich übermittle oder speichere, muss ich nicht überwachen. Sobald mir eine Rechtsverletzung bekannt wird, entferne ich den betreffenden Inhalt umgehend.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "imh3",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "imh3s",
+									"text": "Haftung für Links",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "imh4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "imh4s",
+									"text": "Diese Website verlinkt auf Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese Inhalte ist der jeweilige Anbieter verantwortlich. Beim Setzen der Links waren keine Rechtsverstöße erkennbar. Werden mir solche bekannt, entferne ich den Link umgehend.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "imh5",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "imh5s",
+									"text": "Urheberrecht",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "imh6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "imh6s",
+									"text": "Texte, Entwürfe und Fotos auf dieser Website sind urheberrechtlich geschützt. Die Rechte an den Fotos liegen bei Carolin Pflüger oder bei den jeweiligen Fotograf*innen. Vervielfältigung, Bearbeitung und Verbreitung über die Grenzen des Urheberrechts hinaus brauchen die schriftliche Zustimmung der jeweiligen Urheber*innen.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im18",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im17",
+									"text": "Datenschutz",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im20",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im19",
+									"text": "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist Carolin Pflüger, Anschrift wie oben.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im22",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im21",
+									"text": "Hosting",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im24",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im23",
+									"text": "Diese Website wird von Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) ausgeliefert. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Adresse, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im26",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im25",
+									"text": "Besucherstatistik",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im28",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im27",
+									"text": "Zur Zählung der Besuche nutzt diese Website Cloudflare Web Analytics. Dabei werden keine Cookies gesetzt und keine Nutzerprofile gebildet; erfasst werden Seitenaufrufe, Herkunftsland, Browser und Gerätetyp, ohne einzelne Besucher wiederzuerkennen (Art. 6 Abs. 1 lit. f DSGVO).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im30",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im29",
+									"text": "Cookies",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im32",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im31",
+									"text": "Diese Website setzt für Besucher keine Cookies. Nur wer sich zum Bearbeiten der Seite anmeldet, erhält ein technisch notwendiges Sitzungs-Cookie.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im34",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im33",
+									"text": "Videos",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im36",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im35",
+									"text": "Einige Projekte zeigen Filme von Vimeo (Vimeo.com, Inc., USA) oder YouTube (Google Ireland Limited, Irland). Sie sind im datenschutzfreundlichen Modus eingebunden (Vimeo mit „Do Not Track“, YouTube über youtube-nocookie.com). Öffnen Sie ein solches Projekt, lädt Ihr Browser den Film direkt beim Anbieter; dieser erhält dabei Ihre IP-Adresse (Art. 6 Abs. 1 lit. f DSGVO).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im38",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im37",
+									"text": "Ihre Rechte",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "im40",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "im39",
+									"text": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Widerspruch sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, in Berlin bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"buehne": [
+			{
+				"id": "drehbuehne",
+				"slug": "drehbuehne",
+				"status": "published",
+				"data": {
+					"title": "Drehbühne",
+					"ansicht": "Große Bilder untereinander, Text haftet seitlich",
+					"leinwand": "Bodenprojektion",
+					"leinwand_motiv": "Matratze im Grün",
+					"leinwand_passung": "Ausschnitt, fest",
+					"leinwand_reihen": 1,
+					"leinwand_hell": 1,
+					"grund_art": "Farbe",
+					"grund": "#6266bf",
+					"grund2": "#000000",
+					"grund_richtung": "Von oben nach unten",
+					"text": "#ffffff",
+					"scheibe": "#4a4a4a",
+					"licht": "Verfolger (Maus)",
+					"licht_staerke": 1,
+					"schatten": true,
+					"obj_aufstellung": "Frei gestellt",
+					"obj_anzahl": 3,
+					"obj_groesse": 1,
+					"obj_dicke": 0.5,
+					"obj_radius": 11.2,
+					"obj_streuung": 1,
+					"obj_verdrehung": 1,
+					"obj_neigung": 0,
+					"obj_schweben": 0,
+					"obj_atmen": 0,
+					"obj_zur_kamera": 0,
+					"obj_schwung": 0,
+					"obj_stapel": 0,
+					"obj_rueckseite": false,
+					"laufschrift": true,
+					"lauf_schrift": "Punktschrift 5×7",
+					"lauf_farbe": "#ff1c0d",
+					"lauf_tempo": 16,
+					"lauf_zeilen": 16,
+					"wende_tempo": 3.4,
+					"zoom_dauer": 0.95
+				}
+			}
+		]
+	}
+}

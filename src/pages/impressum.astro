@@ -1,0 +1,14 @@
+---
+import Seite from "../layouts/Seite.astro";
+import TextOhneSkript from "../components/TextOhneSkript.astro";
+import { ladeDaten } from "../cms/daten";
+
+const daten = await ladeDaten(Boolean(Astro.locals.user), (Astro.locals.user?.role ?? 0) >= 50);
+const { impressum: seite, kontakt } = daten;
+---
+
+<Seite daten={daten} titel={`${seite.titel} — ${kontakt.name}`} beschreibung={`Impressum und Datenschutzerklärung von ${kontakt.name}.`} eintragRef={seite.ref} grundVorab={seite.aussehen?.grund}>
+	<h1>{seite.titel}</h1>
+	<TextOhneSkript absaetze={seite.absaetze} />
+	<p><a href="/">{kontakt.name} — alle Arbeiten</a> · <a href="/kontakt">Kontakt</a></p>
+</Seite>

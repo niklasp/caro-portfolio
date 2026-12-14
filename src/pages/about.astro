@@ -1,0 +1,33 @@
+---
+import Seite from "../layouts/Seite.astro";
+import TextOhneSkript from "../components/TextOhneSkript.astro";
+import { ladeDaten } from "../cms/daten";
+import { kuerze, vorschauVon } from "../cms/vorschau";
+import { basisAdresse, PERSON_ID } from "../cms/adresse";
+
+const daten = await ladeDaten(Boolean(Astro.locals.user), (Astro.locals.user?.role ?? 0) >= 50);
+const { about, kontakt } = daten;
+// Die Kurzvorstellung als Beschreibung — alle Absätze, denn der erste ist oft nur eine Zeile („Carolin Pflüger (sie/ihr)").
+const intro = about.absaetze.filter((a) => a.art === "p").map((a) => a.text).join(" ");
+const basis = await basisAdresse(Astro.url);
+---
+
+<Seite
+	daten={daten}
+	titel={`${about.titel} — ${kontakt.name}`}
+	beschreibung={intro.trim() ? kuerze(intro) : `Über ${kontakt.name}: Bühnen- und Kostümbildnerin, Kunstvermittlerin in Berlin. Vita und ausgewählte Arbeiten.`}
+	vorschau={about.bild && vorschauVon(about.bild, kontakt.name)}
+	strukturiert={[{ "@type": "ProfilePage", url: `${basis}/about`, mainEntity: { "@id": PERSON_ID(basis) } }]}
+	eintragRef={about.ref}
+	grundVorab={about.aussehen?.grund}
+>
+	<h1>{about.titel}</h1>
+	<TextOhneSkript absaetze={about.absaetze} />
+	{about.lebenslauf.length > 0 && <h2>Vita</h2>}
+	<TextOhneSkript absaetze={about.lebenslauf} />
+	{about.werke.length > 0 && <h2>Work selection</h2>}
+	<TextOhneSkript absaetze={about.werke} />
+	<p>
+		<a href="/">{kontakt.name} — alle Arbeiten</a> · <a href="/kontakt">Kontakt</a> · <a href="/impressum">Impressum</a>
+	</p>
+</Seite>

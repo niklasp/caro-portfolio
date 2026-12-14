@@ -1,0 +1,26 @@
+---
+// Rich Text als schlichtes HTML für Suchmaschinen (der Slot von Seite.astro); Tabellenzeilen als „Jahr  Text".
+import type { Absatz } from "../data/projects";
+
+interface Props {
+	absaetze: Absatz[];
+}
+const { absaetze } = Astro.props;
+const zeilenText = (a: Absatz) => (a.zeilen ?? []).map((zellen) => zellen.map((teile) => teile.map((t) => t.text).join("")).join("  "));
+---
+
+{
+	absaetze.map((a) =>
+		a.art === "tabelle" ? (
+			<ul>
+				{zeilenText(a).map((z) => (
+					<li>{z}</li>
+				))}
+			</ul>
+		) : a.art === "h" ? (
+			a.stufe === 2 ? <h2>{a.text}</h2> : <h3>{a.text}</h3>
+		) : (
+			<p>{a.text}</p>
+		),
+	)
+}

@@ -86,19 +86,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .entwurf-schalter.hell a { color: rgba(255,255,255,0.55); }
 .entwurf-schalter.hell a.aktiv, .entwurf-schalter.hell a:hover { color: #fff; }
 
-/* ---------- Hinweis (Bedienung) ---------- */
-
-.hinweis {
-  position: fixed;
-  bottom: 44px;
-  left: 24px;
-  font-size: 11px;
-  color: var(--grau);
-  z-index: 30;
-  pointer-events: none;
-}
-.hinweis.hell { color: rgba(255, 255, 255, 0.55); }
-
 /* ---------- Landing ---------- */
 
 .landing {
@@ -166,32 +153,98 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   top: 50%; left: 50%;
 }
 
-/* ---------- Lebenslauf ---------- */
+/* ---------- Textseiten: About (Porträt und Kurzvorstellung, Vita, Work selection), Kontakt, Impressum ---------- */
 
-.lebenslauf {
+/* Aussehen aus dem CMS (Rahmen in src/ansichten/Text.tsx): --tinte Textfarbe, --seite-text Textgröße,
+   --seite-skala dieselbe als Faktor zu 13 px, --seite-titel Größe der Überschriften (H1, H2),
+   --seite-titel-klein die der kleinen (H3). Ohne Angaben
+   gelten die Werte hier: schwarz auf weiß, 13 px. */
+.textseite {
+  color: var(--tinte);
+  --hairline: 1px solid var(--tinte); /* neu gebildet: die Linien folgen der Textfarbe der Seite */
+}
+.textseite-grund { position: fixed; inset: 0; z-index: -1; }
+.textseite-grund img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-seite {
+  font-size: var(--seite-text, 13px);
+  /* große Schrift auf schmalen Schirmen: ein Wort, das nicht in die Zeile passt, bricht um, statt die Seite zu verbreitern */
+  overflow-wrap: break-word;
   padding: 110px 24px 80px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
-  max-width: 1400px;
+  max-width: 908px; /* 860 px Satzbreite */
+  margin: 0 auto; /* Carolins Wunsch: mittig statt am linken Rand */
 }
-.lebenslauf h2 {
-  font-size: 13px;
+/* Abschnittsköpfe ohne Linie (Carolins Wunsch) */
+.about-seite h1, .about-seite h2 {
+  font-size: var(--seite-titel, 1em);
   font-weight: 400;
-  border-bottom: var(--hairline);
-  padding-bottom: 6px;
-  margin-bottom: 28px;
+  margin: 48px 0 24px;
 }
-.lebenslauf h2.ll-kopf { display: flex; justify-content: space-between; align-items: baseline; }
-.lebenslauf h2.ll-kopf a:hover { border-bottom: var(--hairline); }
-.lebenslauf h3 { font-size: 13px; font-style: italic; font-weight: 400; margin: 26px 0 8px; }
-.ll-zeile { display: grid; grid-template-columns: 84px 1fr; gap: 12px; margin-bottom: 8px; }
+.titel-gross .about-seite h1, .titel-gross .about-seite h2 { line-height: 1.15; }
+.about-seite h1:first-child, .about-seite h2:first-child { margin-top: 0; }
+.about-seite h3 { font-size: var(--seite-titel-klein, 1em); font-style: italic; font-weight: 400; margin: 26px 0 8px; }
+.about-seite p, .about-seite blockquote, .about-seite ul, .about-seite ol { margin-bottom: 12px; white-space: pre-line; }
+.about-seite strong { font-weight: 700; }
+.about-seite a { border-bottom: var(--hairline); }
+.about-seite a:hover { opacity: 0.6; }
+.about-seite blockquote { padding-left: 14px; border-left: var(--hairline); font-style: italic; }
+.about-seite ul, .about-seite ol { padding-left: 18px; }
+.about-seite li { margin-bottom: 4px; }
+/* Kurzvorstellung: links das Porträt, rechts der Text */
+.about-intro { display: grid; grid-template-columns: minmax(0, 620px); margin-bottom: 24px; }
+.about-intro.mit-bild { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.about-portraet { display: block; width: 100%; height: auto; }
+.about-portraet.leer {
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border: 1px dashed currentColor;
+  color: var(--grau);
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+.about-text > :first-child {
+  margin-top: 0;
+  /* oben bündig mit dem Porträt: die erste Zeile beginnt an der Oberkante ihrer Großbuchstaben
+     statt mit dem halben Zeilenabstand darüber (Browser ohne text-box behalten die paar Pixel) */
+  text-box: trim-start cap alphabetic;
+}
+/* Lebenslauf: Tabellen aus dem Editor als Zeilen mit fester Jahresspalte */
+.about-ll { margin-top: 64px; scroll-margin-top: 84px; } /* /lebenslauf springt hierher: unter die Kopfzeile */
+.ll-tabelle { margin-bottom: 12px; }
+.ll-zeile > * { min-width: 0; }
+.ll-zeile { display: grid; grid-template-columns: calc(84px * var(--seite-skala, 1)) minmax(0, 1fr); gap: 12px; margin-bottom: 8px; white-space: pre-line; }
 .ll-zeile .jahr { color: var(--tinte); }
-.ll-zeile em { font-style: italic; font-weight: 700; }
-.lebenslauf .werke .ll-zeile { margin-bottom: 12px; }
-/* Werkliste: Zeilen mit Projekt sind Links, ihr Hauptbild folgt der Maus */
+/* Vita: Text außerhalb der Tabelle steht in der Textspalte, rechts der Jahre */
+.about-vita > p { padding-left: calc(84px * var(--seite-skala, 1) + 12px); }
+/* Work selection: das Jahr als Überschrift, darunter eine Zeile je Arbeit */
+.about-werke h3 { font-style: normal; margin: 28px 0 6px; }
+.about-werke h3:first-of-type { margin-top: 0; }
+.about-werke p { margin-bottom: 4px; }
+/* Kontakt: neben dem Foto E-Mail und Instagram */
+.kontakt-seite .about-intro.mit-bild { align-items: center; }
+.kontakt-wege { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.kontakt-wege .kontakt-mail { font-size: min(calc(18px * var(--seite-skala, 1)), 6.2vw); } /* die Adresse bricht nicht um: auf dem Telefon begrenzt */
+.kontakt-wege .about-text:empty { display: none; }
+@media (max-width: 800px) {
+  .about-intro.mit-bild { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .about-portraet { max-width: 320px; }
+  .about-vita > p { padding-left: 0; }
+}
+/* ---------- Auftritt der Textseiten (src/ansichten/auftritt.ts) ---------- */
+
+/* Blöcke warten unsichtbar, bis sie ins Fenster kommen (.da), und steigen dann nacheinander auf; --d ist ihre Wartezeit. */
+.about-seite[data-auftritt] :is(h1, h2, h3, p, img.about-portraet, .ll-zeile, li, blockquote, .kontakt-wege > a):not(.da) { opacity: 0; }
+.about-seite[data-auftritt] .da { animation: auftritt-steigen 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+.about-seite[data-auftritt] img.about-portraet.da { animation-duration: 0.38s; }
+@keyframes auftritt-steigen {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Links auf ein Projekt: sein Hauptbild folgt der Maus */
 a.ll-projekt { cursor: pointer; }
-a.ll-projekt:hover em { text-decoration: underline; text-underline-offset: 3px; }
 .ll-vorschau {
   position: fixed;
   left: 0;
@@ -205,9 +258,6 @@ a.ll-projekt:hover em { text-decoration: underline; text-underline-offset: 3px; 
   will-change: translate, scale;
 }
 .ll-vorschau.offen { scale: 1; transition: scale 0.38s cubic-bezier(0.2, 1.3, 0.4, 1); }
-@media (max-width: 800px) {
-  .lebenslauf { grid-template-columns: 1fr; gap: 40px; }
-}
 
 /* ---------- Bühnen-Container (3D) ---------- */
 
@@ -216,6 +266,8 @@ a.ll-projekt:hover em { text-decoration: underline; text-underline-offset: 3px; 
   inset: 0;
   overflow: hidden;
 }
+/* Hintergrundbild der Bühne: füllt die Fläche hinter der Zeichenfläche */
+.db-grundbild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
 .buehne canvas { touch-action: none; }
 
 .lade {
@@ -377,7 +429,6 @@ a.ll-projekt:hover em { text-decoration: underline; text-underline-offset: 3px; 
 
 /* Dunkle Lichtstimmungen: Beschriftung aufhellen. */
 body.boden-dunkel .achse { color: rgba(255, 255, 255, 0.6); }
-body.boden-dunkel .hinweis { color: rgba(255, 255, 255, 0.55); }
 body.boden-dunkel .zoom-regler,
 body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 
@@ -475,12 +526,17 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
   max-width: 62vw;
 }
 .sb-titel h2 {
-  font-size: clamp(30px, 5.4vw, 68px);
+  /* Eine Zeile: höchstens 3,2 vw (52 px); lange Titel so viel kleiner, dass sie in die
+     62 vw passen — ein Zeichen dieser Schrift ist im Mittel knapp 0,5 em breit, 0,52 lässt Luft. */
+  font-size: clamp(16px, min(3.2vw, calc(62vw / (var(--zeichen, 20) * 0.52))), 52px);
+  white-space: nowrap;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
 }
 .sb-titel .sb-meta { margin-top: 8px; font-size: 12px; color: var(--grau); }
+/* Bearbeitungsmodus: der Titel soll anklickbar sein, obwohl die Zone sonst Mausereignisse durchlässt */
+.sb-titel h2[data-emdash-ref] { pointer-events: auto; }
 
 .pfeil-nav {
   position: fixed;
@@ -586,7 +642,35 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
   display: flex;
   gap: 16px;
   font-size: 20px;
-  margin-bottom: 10px;
+  margin-top: 10px;
+  pointer-events: auto;
+}
+/* Auf der Bühne stehen die Pfeile unten links in der Ecke — so weit vom unteren Rand wie der Name
+   oben links vom oberen. In der Projektansicht stehen sie unten rechts (.db-ecke). */
+.db:not(.detail) .sb-titel .db-pfeile {
+  position: fixed;
+  left: 24px;
+  bottom: 13px; /* gemessen: Unterkante der Pfeile 22 px vom Rand, wie die Oberkante des Namens */
+  margin: 0;
+}
+/* Der Titel steht dicht über den Pfeilen. */
+.db:not(.detail) .sb-titel { bottom: 60px; }
+.db.detail .sb-titel .db-pfeile { display: none; }
+/* Projektansicht: Blättern unten rechts, dort wo auf der Bühne die Kategorie steht — so weit vom
+   Rand wie die Pfeile links auf der Bühne. Die Grundfarbe dahinter hält es lesbar, wenn Fotos darunter durchrollen. */
+.db-ecke {
+  position: fixed;
+  right: 24px;
+  bottom: 13px;
+  margin: 0;
+  z-index: 41;
+  color: var(--db-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.db.detail .db-ecke {
+  opacity: 1;
   pointer-events: auto;
 }
 .db-pfeile button:hover { transform: translateY(-1px); }
@@ -596,11 +680,36 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
   margin-bottom: 4px;
 }
 .db-beschreibung .db-meta { color: rgba(255, 255, 255, 0.55); margin-bottom: 14px; }
-.db-beschreibung .db-blurb { margin-bottom: 14px; color: rgba(255, 255, 255, 0.92); }
+/* Zeilenumbrüche und Leerzeilen aus dem Admin bleiben stehen (pre-line). Das Rich-Text-Feld bringt
+   eigene Absätze, Listen, Zitate, Überschriften und Links mit (Fliesstext in ansichten/Text.tsx). */
+.db-beschreibung .db-blurb { margin-bottom: 14px; color: rgba(255, 255, 255, 0.92); white-space: pre-line; }
+.db-blurb > :is(p, blockquote, ul, ol, h2, h3, .ll-tabelle) { margin: 0 0 0.75em; }
+.db-blurb > :last-child { margin-bottom: 0; }
+.db-blurb :is(h2, h3) { font-size: 1em; font-weight: 700; }
+.db-blurb h3 { font-weight: 400; font-style: italic; }
+.db-blurb strong { font-weight: 700; }
+.db-blurb a { border-bottom: 1px solid color-mix(in srgb, currentColor 60%, transparent); }
+.db-blurb a:hover { opacity: 0.6; }
+.db-blurb blockquote { padding-left: 12px; border-left: 1px solid currentColor; font-style: italic; }
+.db-blurb :is(ul, ol) { padding-left: 18px; }
+.db-blurb li { margin-bottom: 2px; }
+.db-blurb .ll-zeile { grid-template-columns: 6ch minmax(0, 1fr); margin-bottom: 4px; }
+.db-blurb .ll-zeile .jahr { color: inherit; }
 .db-beschreibung .db-credits { color: rgba(255, 255, 255, 0.7); }
 .db-beschreibung .db-credits div { margin-bottom: 2px; }
 .db-beschreibung .db-links { margin-top: 12px; }
 .db-beschreibung .db-links a { border-bottom: 1px solid rgba(255, 255, 255, 0.6); margin-right: 14px; }
+/* Der Film als erste Kachel im Bildraster der Projektansicht (FilmKachel in Drehbuehne.tsx):
+   Lage und Größe kommen aus dem Raster; beim Scrollen rückt er per translate mit, wie die Fotos. */
+.db-filmkachel {
+  position: fixed;
+  z-index: 20;
+  background: #000;
+  animation: ov-ein 0.6s var(--film-ein, 0.8s) backwards; /* nicht `both`: sonst hielte sie die Deckkraft auch bei .gross fest */
+  transition: opacity 0.3s;
+}
+.db-filmkachel iframe { display: block; width: 100%; height: 100%; border: 0; }
+.db.gross .db-filmkachel { opacity: 0; pointer-events: none; }
 /* Schmal (Telefon, Hochformat — dieselbe Grenze wie istSchmal in Drehbuehne.tsx): auf der
    Bühne keine Beschreibung; in der Detailansicht steht sie unter dem Bildraster und scrollt. */
 @media (max-width: 899px), (max-aspect-ratio: 11/10) {
@@ -611,36 +720,34 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
     transform: none !important;
     translate: none !important;
   }
-  /* Detail: die ganze Seite scrollt — Bildraster (im Canvas, rollt mit), darunter Text, dann der Titel. */
-  .db.detail { display: flex; flex-direction: column; min-height: 100%; padding-bottom: 48px; }
+  /* Detail: die ganze Seite scrollt — oben der Titel, darunter der Text, dann die Fotos in voller Breite
+     (im Canvas, rollen mit; sie beginnen dort, wo der Text endet — siehe bildraster() in Drehbuehne.tsx).
+     --raster-unten ist die Unterkante des letzten Fotos: bis dorthin reicht die Seite. */
+  .db.detail { display: flex; flex-direction: column; min-height: max(100%, calc(var(--raster-unten) + 56px)); }
+  .db.detail .sb-titel {
+    position: static;
+    order: 1;
+    margin: 92px 24px 0; /* unter Name und „zurück zur Bühne" */
+    max-width: none;
+    animation: ov-ein 0.6s 0.3s both;
+  }
   .db.detail .db-beschreibung {
     display: block;
     position: static;
-    order: 1;
-    margin: calc(var(--raster-unten) + 20px) 24px 0;
+    order: 2;
+    margin: 22px 24px 0;
     animation: ov-ein 0.6s 0.45s both;
   }
-  .db.detail .sb-titel { position: static; order: 2; margin: 32px 24px 0; max-width: none; }
+  /* Steht ein Foto groß: die Einblend-Animation darf die Schrift nicht wieder hervorholen. */
+  .db.detail.gross .sb-titel, .db.detail.gross .db-beschreibung { animation: none; }
   .db.detail .buehne canvas { touch-action: pan-y; }
-  /* Beim Scrollen ziehen Raster und Text unter Kopf und Zurück-Knopf durch — verschwommen wie hinter Milchglas. */
-  .db.detail::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 84px;
-    background: color-mix(in srgb, var(--db-grund) 55%, transparent);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    mask-image: linear-gradient(#000 70%, transparent);
-    z-index: 34;
-    pointer-events: none;
-  }
   .db .db-beschreibung .db-titel { display: none; } /* der große Titel steht schon unten */
-  .db .hinweis, .db-stellwerk { display: none; }
-  .db .sb-titel { bottom: 56px; max-width: calc(100vw - 48px); }
-  .db .sb-titel h2 { font-size: clamp(26px, 8vw, 44px); }
+  .db-stellwerk { display: none; }
+  .db .sb-titel { max-width: calc(100vw - 48px); }
+  .db .sb-titel h2 { font-size: clamp(26px, 8vw, 44px); white-space: normal; } /* schmal: lieber umbrechen als winzig */
   .db .db-kategorien { top: 44px; gap: 14px; }
-  .db .db-zurueck { top: 44px; }
+  /* Schmal ist in der Kopfzeile kein Platz: Zurück steht in einer zweiten Zeile darunter. */
+  .db .db-zurueck { top: 44px; left: 24px; transform: none; }
   .db.detail .kopf .name .unter { display: none; }
   .db.detail .fuss { display: none; } /* steht schon über der Beschreibung */
 }
@@ -649,7 +756,7 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 /* Kategorien — die drei Seiten der Münze */
 .db-kategorien {
   position: fixed;
-  top: 18px;
+  top: 19px; /* 12 px Schrift neben 13 px in der Kopfzeile: 1 px tiefer, dann stehen alle auf einer Grundlinie */
   left: 50%;
   transform: translateX(-50%);
   z-index: 35;
@@ -664,10 +771,15 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 
 /* Detailansicht: dieselbe Seite, nur umgeräumt — die Bühnen-Bedienung tritt zurück,
    die Beschreibung rückt neben das Bildraster und wächst auf Lesegröße. */
+/* Zurück-Knopf: steht fest in der Kopfzeile, mittig — dort, wo auf der Bühne die Kategorien
+   stehen (die treten in der Projektansicht ab). Die Kopfzeile hat keinen Grund: beim Scrollen
+   ziehen die Fotos frei darunter durch. */
 .db-zurueck {
   position: fixed;
-  left: 24px;
-  top: 46px;
+  left: 50%;
+  top: 19px; /* wie .db-kategorien: auf der Grundlinie von Name und Navigation */
+  transform: translateX(-50%);
+  white-space: nowrap;
   z-index: 35;
   font-size: 12px;
   border-bottom: 1px solid transparent;
@@ -677,22 +789,41 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 }
 .db-zurueck:hover { border-bottom-color: currentColor; }
 .db.detail .db-zurueck { opacity: 1; pointer-events: auto; }
-.db .db-kategorien, .db .db-wenden, .db .db-zaehler, .db .sb-titel, .db .hinweis { transition: opacity 0.4s; }
-.db .db-zaehler { opacity: 0; }
-.db.detail .db-zaehler { opacity: 1; }
+/* Ohne Leiste muss die Schrift selbst lesbar bleiben, wenn ein helles Foto darunter durchzieht:
+   hinter Name, Zurück, Navigation und Pfeilen liegt die Grundfarbe. Auf dem Grund sieht man davon
+   nichts. Der Schatten verbreitert die Fläche, ohne etwas zu verschieben. Das gilt erst, wenn der
+   Vorhang ganz zu ist (data-vorhang, gesetzt in Drehbuehne.tsx): vorher stünden die Flächen als
+   Flecken über dem Verlauf. */
+.db.detail[data-vorhang="zu"] .kopf .name,
+.db.detail[data-vorhang="zu"] .kopf nav,
+.db.detail[data-vorhang="zu"] .db-zurueck,
+.db.detail[data-vorhang="zu"] .db-ecke {
+  background: var(--db-grund);
+  box-shadow: 0 0 0 6px var(--db-grund);
+}
+.db .db-kategorien, .db .db-wenden, .db .sb-titel { transition: opacity 0.4s; }
 .db.detail .db-kategorien, .db.detail .db-wenden { opacity: 0; pointer-events: none; }
 .db .db-beschreibung {
   transform-origin: bottom right;
   transition: transform 0.95s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s;
 }
 .db.detail .db-beschreibung { transform: translateY(-20vh) scale(1.23); }
+/* Lange Texte: das Blatt reicht höchstens bis unter die Kopfzeile, der Rest rollt darin. In der
+   Projektansicht „Raster" steht es 20vh höher und 1,23-fach groß — entsprechend niedriger. Solange
+   unten noch Text folgt, läuft er weich aus (data-mehr, gesetzt in Drehbuehne.tsx). */
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .db:not(.rollt) .db-beschreibung { max-height: calc(100vh - 84px - 76px); overflow-y: auto; }
+  .db.detail:not(.rollt) .db-beschreibung { max-height: calc((80vh - 84px - 76px) / 1.23); }
+}
+.db .db-beschreibung {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--db-text) 35%, transparent) transparent;
+}
+.db .db-beschreibung[data-mehr] { mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }
 /* Steht ein Foto groß vor der Kamera, tritt die Schrift zurück. */
-.db.gross .sb-titel, .db.gross .db-beschreibung, .db.gross .hinweis { opacity: 0; pointer-events: none; }
+.db.gross .sb-titel, .db.gross .db-beschreibung { opacity: 0; pointer-events: none; }
 
-/* Blättern und Zähler in der Beschreibung — nur in den scrollenden Ansichten, wo der große Titel abtritt. */
-.db-blaettern { display: none; gap: 16px; align-items: baseline; font-size: 20px; margin-bottom: 14px; }
-.db-blaettern button:hover { transform: translateY(-1px); }
-.db-blaettern span { font-size: 12px; color: var(--db-matt); margin-left: 6px; }
 
 /* ---------- Drehbühne: Projektansichten im breiten Fenster (Stellwerk „Projektansicht") ----------
    „Raster" bleibt wie gehabt: alles auf einem Schirm. „Stapel" und „Breit" scrollen die Seite —
@@ -700,19 +831,6 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   .db.detail.rollt { min-height: calc(var(--raster-unten) + 140px); }
   .db.detail.rollt .buehne canvas { touch-action: pan-y; }
-  /* Beim Scrollen ziehen die Fotos unter Kopf und Zurück-Knopf durch — verschwommen wie hinter Milchglas. */
-  .db.detail.rollt::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 96px;
-    background: color-mix(in srgb, var(--db-grund) 55%, transparent);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    mask-image: linear-gradient(#000 70%, transparent);
-    z-index: 34;
-    pointer-events: none;
-  }
   .db.detail.rollt .db-beschreibung {
     inset: auto;
     transform: none;
@@ -721,9 +839,8 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
     animation: ov-ein 0.6s 0.45s both;
   }
   .db.detail.rollt .db-beschreibung .db-titel { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px; }
-  .db.detail.rollt .db-blaettern { display: flex; }
-  .db.detail.rollt .sb-titel { opacity: 0; pointer-events: none; }
-  .db.detail.rollt .sb-titel .db-pfeile { pointer-events: none; }
+  /* Der Titel blendet aus und bleibt dabei stehen, wo er auf der Bühne stand (Maße wie .db:not(.detail) oben). */
+  .db.detail.rollt .sb-titel { opacity: 0; pointer-events: none; bottom: 60px; }
 
   /* Steht ein Foto groß: die Einblend-Animation darf die Schrift nicht wieder hervorholen. */
   .db.detail.rollt.gross .db-beschreibung { animation: none; }
@@ -778,6 +895,7 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 .db-auftakt.weg .db-auftakt-name { transform: scale(1.05); }
 .db-auftakt-unter { font-size: 12px; color: var(--db-matt); }
 
+
 /* Farben aus dem Stellwerk (dat.gui): Text und Hintergrund der Drehbühne */
 .db {
   --db-text: #fff;
@@ -787,7 +905,7 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 }
 .db .kopf.hell, .db .fuss.hell, .db .kopf.hell .name .unter { color: var(--db-text); }
 .db .kopf.hell nav a.aktiv, .db .kopf.hell nav a:hover { border-color: var(--db-text); }
-.db .entwurf-schalter.hell, .db .entwurf-schalter.hell a, .db .hinweis.hell, .db .sb-titel .sb-meta { color: var(--db-matt); }
+.db .entwurf-schalter.hell, .db .entwurf-schalter.hell a, .db .sb-titel .sb-meta { color: var(--db-matt); }
 .db .entwurf-schalter.hell a.aktiv, .db .entwurf-schalter.hell a:hover { color: var(--db-text); }
 .db .db-beschreibung { color: var(--db-text); }
 .db .db-beschreibung .db-meta { color: var(--db-matt); }
@@ -795,8 +913,10 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
 .db .db-beschreibung .db-credits { color: color-mix(in srgb, var(--db-text) 70%, transparent); }
 .db .db-beschreibung .db-links a { border-bottom-color: color-mix(in srgb, var(--db-text) 60%, transparent); }
 
+/* Das Stellwerk ist ein Werkzeug für Angemeldete, kein Teil der Seite: es liegt oben auf
+   und rollt mit weg. */
 .db-stellwerk {
-  position: fixed;
+  position: absolute;
   top: 44px;
   right: 16px;
   z-index: 60;
@@ -817,18 +937,26 @@ body.boden-dunkel .licht-wahl { color: rgba(255, 255, 255, 0.7); }
   overflow: hidden;
   z-index: 4;
   pointer-events: none;
-  opacity: 0.92;
+  opacity: 0; /* erst sichtbar, wenn der Film wirklich spielt (.laeuft, FilmHintergrund in Drehbuehne.tsx) */
+  transition: opacity 1.2s ease;
   mask-image: linear-gradient(to bottom, black 72%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent);
 }
+.db-video-zone.laeuft { opacity: 0.92; }
 .db-video-zone iframe {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: max(100vw, calc(60vh * 16 / 9));
-  aspect-ratio: 16 / 9;
+  /* füllt die Zone wie ein Bühnenprospekt, im Format des Films (--film-ar, Drehbuehne.tsx) */
+  width: max(100vw, calc(60vh * var(--film-ar, 16 / 9)));
+  aspect-ratio: var(--film-ar, 16 / 9);
   border: 0;
+}
+/* Hochformat (Shorts, Handyfilme): ganz zeigen statt auf einen schmalen Streifen beschneiden */
+.db-video-zone.hochkant iframe {
+  width: auto;
+  height: 100%;
 }
 
 /* ---------- Schnürboden: hängende Beschreibung ---------- */
