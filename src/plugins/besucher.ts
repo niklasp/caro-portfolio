@@ -1,5 +1,5 @@
-// Karte „Besucher" auf dem Admin-Dashboard: Besuche, Seitenaufrufe, die meistbesuchten Seiten und
-// die Länder der letzten 30 Tage.
+// Karte „Besucher" auf dem Admin-Dashboard: Besuche, Seitenaufrufe, die meistbesuchten Seiten,
+// die Herkunft (von welcher Website jemand kam) und die Länder der letzten 30 Tage.
 //
 // Gezählt wird mit Cloudflare Web Analytics (ohne Cookies). Das Skript dafür setzt
 // src/layouts/Seite.astro, nur auf carolinpflueger.de und nicht für Angemeldete. Die Zahlen holt
@@ -18,10 +18,10 @@ const MERKEN_MS = 10 * 60 * 1000 // so lange gelten abgefragte Zahlen, bevor neu
 interface Gruppe {
   count: number
   sum: { visits: number }
-  dimensions: { date?: string; requestPath?: string; countryName?: string }
+  dimensions: { date?: string; requestPath?: string; countryName?: string; refererHost?: string }
 }
 interface Antwort {
-  data?: { viewer?: { accounts?: Array<{ tage: Gruppe[]; seiten: Gruppe[]; laender: Gruppe[] }> } }
+  data?: { viewer?: { accounts?: Array<{ tage: Gruppe[]; seiten: Gruppe[]; laender: Gruppe[]; herkunft: Gruppe[] }> } }
   errors?: Array<{ message: string }> | null
 }
 
@@ -35,6 +35,9 @@ const ABFRAGE = `query($konto: string, $seite: string, $von: Date, $bis: Date) {
     }
     laender: rumPageloadEventsAdaptiveGroups(limit: 8, filter: { siteTag: $seite, date_geq: $von, date_leq: $bis }, orderBy: [sum_visits_DESC]) {
       count sum { visits } dimensions { countryName }
+    }
+    herkunft: rumPageloadEventsAdaptiveGroups(limit: 40, filter: { siteTag: $seite, date_geq: $von, date_leq: $bis }, orderBy: [sum_visits_DESC]) {
+      count sum { visits } dimensions { refererHost }
     }
   } }
 }`
@@ -51,6 +54,25 @@ const land = (() => {
     }
   }
 })()
+
+// Von welcher Website ein Besuch kam. Cloudflare nennt nur den Host der verweisenden Seite, nicht den
+// einzelnen Beitrag. Ohne Host: Adresse getippt, Lesezeichen, oder ein Link aus Mail oder Messenger.
+const DIENSTE: Array<[RegExp, string]> = [
+  [/(^|\.)instagram\.com$/, 'Instagram'],
+  [/(^|\.)facebook\.com$|(^|\.)fb\.(com|me)$/, 'Facebook'],
+  [/(^|\.)google\.[a-z.]+$/, 'Google'],
+  [/(^|\.)bing\.com$/, 'Bing'],
+  [/(^|\.)duckduckgo\.com$/, 'DuckDuckGo'],
+  [/(^|\.)ecosia\.org$/, 'Ecosia'],
+  [/(^|\.)linkedin\.com$|^lnkd\.in$/, 'LinkedIn'],
+  [/(^|\.)vimeo\.com$/, 'Vimeo'],
+  [/(^|\.)youtube\.com$|^youtu\.be$/, 'YouTube'],
+]
+function herkunftVon(host: string): string {
+  const h = host.trim().toLowerCase().replace(/^www\./, '')
+  if (!h) return 'Direkt oder unbekannt'
+  return DIENSTE.find(([muster]) => muster.test(h))?.[1] ?? h
+}
 
 let gemerkt: { zeit: number; bloecke: unknown[] } | null = null
 
@@ -100,6 +122,16 @@ async function karte(titelVon: (pfad: string) => string): Promise<unknown[]> {
   const meist = [...seiten].sort((a, b) => b[1] - a[1]).slice(0, 10)
   const laender = daten.laender.filter((g) => g.sum.visits > 0)
 
+  // Herkunft zusammenfassen (l.instagram.com und instagram.com sind beide Instagram). Ein Besuch beginnt
+  // bei Cloudflare mit einem Aufruf von außerhalb, die eigene Adresse hat also nie Besuche und fällt weg.
+  const quellen = new Map<string, number>()
+  for (const g of daten.herkunft) {
+    if (g.sum.visits <= 0) continue
+    const name = herkunftVon(g.dimensions.refererHost ?? '')
+    quellen.set(name, (quellen.get(name) ?? 0) + g.sum.visits)
+  }
+  const herkunft = [...quellen].sort((a, b) => b[1] - a[1]).slice(0, 10)
+
   return [
     {
       type: 'stats',
@@ -137,6 +169,18 @@ async function karte(titelVon: (pfad: string) => string): Promise<unknown[]> {
         [
           {
             type: 'table',
+            page_action_id: 'besucher_herkunft',
+            columns: [
+              { key: 'quelle', label: 'Herkunft' },
+              { key: 'besuche', label: 'Besuche', format: 'number' },
+            ],
+            rows: herkunft.map(([quelle, besuche]) => ({ quelle, besuche })),
+            empty_text: 'Noch keine Besuche',
+          },
+        ],
+        [
+          {
+            type: 'table',
             page_action_id: 'besucher_laender',
             columns: [
               { key: 'land', label: 'Land' },
@@ -150,7 +194,7 @@ async function karte(titelVon: (pfad: string) => string): Promise<unknown[]> {
     },
     {
       type: 'context',
-      text: `Letzte ${TAGE} Tage, gezählt ohne Cookies von Cloudflare Web Analytics. Ein Besuch beginnt, wenn jemand von außerhalb auf die Seite kommt; eigene Besuche im angemeldeten Zustand zählen nicht. Stand ${heute.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr.`,
+      text: `Letzte ${TAGE} Tage, gezählt ohne Cookies von Cloudflare Web Analytics. Ein Besuch beginnt, wenn jemand von außerhalb auf die Seite kommt; eigene Besuche im angemeldeten Zustand zählen nicht. Herkunft ist die Website, von der jemand kam; „Direkt oder unbekannt“ heißt: Adresse getippt, Lesezeichen oder ein Link aus Mail oder Messenger. Cloudflare zählt nur einen Teil der Aufrufe und rechnet hoch, die Zahlen sind deshalb gerundet. Stand ${heute.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })} Uhr.`,
     },
   ]
 }
